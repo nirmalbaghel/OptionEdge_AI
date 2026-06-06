@@ -1,0 +1,46 @@
+{
+  "status": "UPDATED",
+  "updated": true,
+  "skipped": false,
+  "reason": "process_start",
+  "updated_at": "2026-06-06T00:14:44",
+  "sources": [
+    {
+      "name": "fii_dii_cash",
+      "status": "UPDATED",
+      "path": "config\\fii_dii_cash.csv",
+      "rows": 1,
+      "message": "Auto-fetched NSE FII/DII cash data",
+      "source_url": "https://www.nseindia.com/api/fiidiiTradeReact",
+      "updated_at": "2026-06-06T00:14:39"
+    },
+    {
+      "name": "participant_derivatives",
+      "status": "UPDATED",
+      "path": "config\\participant_derivatives.csv",
+      "rows": 1,
+      "message": "Auto-fetched NSE participant-wise open interest using latest available archive date",
+      "source_url": "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_05062026.csv",
+      "updated_at": "2026-06-06T00:14:39"
+    },
+    {
+      "name": "global_context",
+      "status": "UPDATED",
+      "path": "config\\global_context.csv",
+      "rows": 6,
+      "message": "Auto-fetched global context from configured market symbols",
+      "source_url": "query1.finance.yahoo.com",
+      "updated_at": "2026-06-06T00:14:44"
+    },
+    {
+      "name": "manual_events",
+      "status": "MISSING_NO_DATA",
+      "path": "config\\manual_events.csv",
+      "rows": 0,
+      "message": "No economic/manual-events URL configured; preserving last good events file",
+      "source_url": "",
+      "updated_at": "2026-06-06T00:14:44"
+    }
+  ],
+  "last_attempt_at": "2026-06-06T00:14:44"
+}

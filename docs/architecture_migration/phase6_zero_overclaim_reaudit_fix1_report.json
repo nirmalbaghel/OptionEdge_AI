@@ -1,0 +1,30 @@
+{
+  "phase": "Phase 6",
+  "base_patch": "OptionEdge_AI_V3_Phase6_ApiRepairScheduler_ZERO_OVERCLAIM_COMPLETE.zip",
+  "output_patch": "OptionEdge_AI_V3_Phase6_ApiRepairScheduler_ZERO_OVERCLAIM_REAUDIT_FIX1.zip",
+  "verdict": "COMPLETE_WITH_EXTERNAL_LIVE_MARKET_VALIDATION_PENDING",
+  "weaknesses_found_and_fixed": [
+    "REPAIR_INVALID_REQUEST validation for ambiguous/unregistered repair kinds",
+    "supersedes_key latest-wins queue removal",
+    "actual repair_batch_size and repair_batch_wait_ms metrics",
+    "current repair_circuit_open_count plus separate reject counter",
+    "sensitive payload redaction",
+    "approved state writer enforcement for declared repair output",
+    "redacted worker exception diagnostics"
+  ],
+  "tests": {
+    "compileall": "PASSED",
+    "phase6_tests": "14 passed in 1.51s",
+    "targeted_regression": "108 passed in 2.99s",
+    "full_pytest": "NOT_VERIFIABLE_IN_THIS_ENVIRONMENT_TIMEOUT_AT_64_PERCENT_NO_VISIBLE_FAILURE"
+  },
+  "static_checks": {
+    "DecisionPipeline.run_once_forbidden_tokens": "PASSED",
+    "SnapshotReadService.read_forbidden_tokens": "PASSED"
+  },
+  "external_validation_pending": [
+    "live broker/API repair behavior",
+    "market-day queue/circuit behavior",
+    "Phase 9 chaos/replay validation"
+  ]
+}

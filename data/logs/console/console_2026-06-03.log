@@ -1,0 +1,198 @@
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-03.log
+{
+  "status": "EXTERNAL_CONTEXT_AUTO_UPDATE",
+  "result": {
+    "status": "UPDATED",
+    "updated": true,
+    "skipped": false,
+    "reason": "process_start",
+    "updated_at": "2026-06-03T21:16:01",
+    "sources": [
+      {
+        "name": "fii_dii_cash",
+        "status": "UPDATED",
+        "path": "config\\fii_dii_cash.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE FII/DII cash data",
+        "source_url": "https://www.nseindia.com/api/fiidiiTradeReact",
+        "updated_at": "2026-06-03T21:15:58"
+      },
+      {
+        "name": "participant_derivatives",
+        "status": "UPDATED",
+        "path": "config\\participant_derivatives.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE participant-wise open interest using latest available archive date",
+        "source_url": "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_03062026.csv",
+        "updated_at": "2026-06-03T21:15:59"
+      },
+      {
+        "name": "global_context",
+        "status": "UPDATED",
+        "path": "config\\global_context.csv",
+        "rows": 6,
+        "message": "Auto-fetched global context from configured market symbols",
+        "source_url": "query1.finance.yahoo.com",
+        "updated_at": "2026-06-03T21:16:01"
+      },
+      {
+        "name": "manual_events",
+        "status": "MISSING_NO_DATA",
+        "path": "config\\manual_events.csv",
+        "rows": 0,
+        "message": "No economic/manual-events URL configured; preserving last good events file",
+        "source_url": "",
+        "updated_at": "2026-06-03T21:16:01"
+      }
+    ]
+  }
+}
+{
+  "status": "DASHBOARD_SERVER_STARTED",
+  "url": "http://127.0.0.1:8051",
+  "auto_open": false,
+  "runtime_profile": {
+    "auth_mode": "admin-direct",
+    "landing_page": "tradingwarroom",
+    "runtime_mode": "PAPER",
+    "auto_start_scan_requested": true,
+    "auto_start_allowed": true,
+    "auto_start_blocked_reason": "",
+    "scan_status": "AUTO PAPER REQUESTED",
+    "kite_token_source": "CONFIG TOKEN",
+    "admin_direct": true,
+    "source": "VS_CODE_PROFILE_OR_CLI"
+  }
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-03.log
+{
+  "status": "EXTERNAL_CONTEXT_AUTO_UPDATE",
+  "result": {
+    "status": "SKIPPED_NOT_DUE",
+    "updated": false,
+    "skipped": true,
+    "reason": "Last update still within 60 minutes; reason=process_start",
+    "updated_at": "2026-06-03T21:58:59",
+    "sources": [
+      {
+        "name": "fii_dii_cash",
+        "status": "UPDATED",
+        "path": "config\\fii_dii_cash.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE FII/DII cash data",
+        "source_url": "https://www.nseindia.com/api/fiidiiTradeReact",
+        "updated_at": "2026-06-03T21:15:58"
+      },
+      {
+        "name": "participant_derivatives",
+        "status": "UPDATED",
+        "path": "config\\participant_derivatives.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE participant-wise open interest using latest available archive date",
+        "source_url": "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_03062026.csv",
+        "updated_at": "2026-06-03T21:15:59"
+      },
+      {
+        "name": "global_context",
+        "status": "UPDATED",
+        "path": "config\\global_context.csv",
+        "rows": 6,
+        "message": "Auto-fetched global context from configured market symbols",
+        "source_url": "query1.finance.yahoo.com",
+        "updated_at": "2026-06-03T21:16:01"
+      },
+      {
+        "name": "manual_events",
+        "status": "MISSING_NO_DATA",
+        "path": "config\\manual_events.csv",
+        "rows": 0,
+        "message": "No economic/manual-events URL configured; preserving last good events file",
+        "source_url": "",
+        "updated_at": "2026-06-03T21:16:01"
+      }
+    ]
+  }
+}
+{
+  "status": "DASHBOARD_SERVER_STARTED",
+  "url": "http://127.0.0.1:8055",
+  "auto_open": false,
+  "runtime_profile": {
+    "auth_mode": "admin-direct",
+    "landing_page": "tradingwarroom",
+    "runtime_mode": "PAPER",
+    "auto_start_scan_requested": true,
+    "auto_start_allowed": true,
+    "auto_start_blocked_reason": "",
+    "scan_status": "AUTO PAPER REQUESTED",
+    "kite_token_source": "CONFIG TOKEN",
+    "admin_direct": true,
+    "source": "VS_CODE_PROFILE_OR_CLI"
+  }
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-03.log
+{
+  "status": "EXTERNAL_CONTEXT_AUTO_UPDATE",
+  "result": {
+    "status": "SKIPPED_NOT_DUE",
+    "updated": false,
+    "skipped": true,
+    "reason": "Last update still within 60 minutes; reason=process_start",
+    "updated_at": "2026-06-03T22:11:42",
+    "sources": [
+      {
+        "name": "fii_dii_cash",
+        "status": "UPDATED",
+        "path": "config\\fii_dii_cash.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE FII/DII cash data",
+        "source_url": "https://www.nseindia.com/api/fiidiiTradeReact",
+        "updated_at": "2026-06-03T21:15:58"
+      },
+      {
+        "name": "participant_derivatives",
+        "status": "UPDATED",
+        "path": "config\\participant_derivatives.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE participant-wise open interest using latest available archive date",
+        "source_url": "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_03062026.csv",
+        "updated_at": "2026-06-03T21:15:59"
+      },
+      {
+        "name": "global_context",
+        "status": "UPDATED",
+        "path": "config\\global_context.csv",
+        "rows": 6,
+        "message": "Auto-fetched global context from configured market symbols",
+        "source_url": "query1.finance.yahoo.com",
+        "updated_at": "2026-06-03T21:16:01"
+      },
+      {
+        "name": "manual_events",
+        "status": "MISSING_NO_DATA",
+        "path": "config\\manual_events.csv",
+        "rows": 0,
+        "message": "No economic/manual-events URL configured; preserving last good events file",
+        "source_url": "",
+        "updated_at": "2026-06-03T21:16:01"
+      }
+    ]
+  }
+}
+{
+  "status": "DASHBOARD_SERVER_STARTED",
+  "url": "http://127.0.0.1:8055",
+  "auto_open": false,
+  "runtime_profile": {
+    "auth_mode": "admin-direct",
+    "landing_page": "chart",
+    "runtime_mode": "PAPER",
+    "auto_start_scan_requested": true,
+    "auto_start_allowed": true,
+    "auto_start_blocked_reason": "",
+    "scan_status": "AUTO PAPER REQUESTED",
+    "kite_token_source": "CONFIG TOKEN",
+    "admin_direct": true,
+    "source": "VS_CODE_PROFILE_OR_CLI"
+  }
+}

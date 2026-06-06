@@ -1,0 +1,1110 @@
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "EXTERNAL_CONTEXT_AUTO_UPDATE",
+  "result": {
+    "status": "UPDATED",
+    "updated": true,
+    "skipped": false,
+    "reason": "process_start",
+    "updated_at": "2026-06-06T00:14:44",
+    "sources": [
+      {
+        "name": "fii_dii_cash",
+        "status": "UPDATED",
+        "path": "config\\fii_dii_cash.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE FII/DII cash data",
+        "source_url": "https://www.nseindia.com/api/fiidiiTradeReact",
+        "updated_at": "2026-06-06T00:14:39"
+      },
+      {
+        "name": "participant_derivatives",
+        "status": "UPDATED",
+        "path": "config\\participant_derivatives.csv",
+        "rows": 1,
+        "message": "Auto-fetched NSE participant-wise open interest using latest available archive date",
+        "source_url": "https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_05062026.csv",
+        "updated_at": "2026-06-06T00:14:39"
+      },
+      {
+        "name": "global_context",
+        "status": "UPDATED",
+        "path": "config\\global_context.csv",
+        "rows": 6,
+        "message": "Auto-fetched global context from configured market symbols",
+        "source_url": "query1.finance.yahoo.com",
+        "updated_at": "2026-06-06T00:14:44"
+      },
+      {
+        "name": "manual_events",
+        "status": "MISSING_NO_DATA",
+        "path": "config\\manual_events.csv",
+        "rows": 0,
+        "message": "No economic/manual-events URL configured; preserving last good events file",
+        "source_url": "",
+        "updated_at": "2026-06-06T00:14:44"
+      }
+    ]
+  }
+}
+{
+  "status": "DASHBOARD_SERVER_STARTED_BACKGROUND",
+  "url": "http://127.0.0.1:8055",
+  "auto_open": true,
+  "runtime_profile": {
+    "auth_mode": "admin-direct",
+    "landing_page": "tradingwarroom",
+    "runtime_mode": "PAPER",
+    "auto_start_scan_requested": true,
+    "auto_start_allowed": true,
+    "auto_start_blocked_reason": "",
+    "scan_status": "AUTO PAPER REQUESTED",
+    "kite_token_source": "CONFIG TOKEN",
+    "admin_direct": true,
+    "source": "VS_CODE_PROFILE_OR_CLI"
+  }
+}
+
+⚠️ OptionEdge_AI Alert
+Severity: WARN
+Category: CONFIG
+Message: broker: PAPER requires Kite API key and access token because even PAPER mode uses real live market data
+Time: 2026-06-06T00:14:48.719042
+
+{
+  "status": "CONTINUOUS_NOT_STARTED_MARKET_CLOSED",
+  "reason": "BEFORE_MARKET_OPEN",
+  "market_session": {
+    "now": "2026-06-06T00:15:35.947255+05:30",
+    "timezone": "Asia/Kolkata",
+    "market_open_time": "09:15",
+    "market_close_time": "15:30",
+    "is_market_hours": false,
+    "is_before_open": true,
+    "is_after_close": false,
+    "trading_scan_allowed": false,
+    "dashboard_allowed": true,
+    "reason": "BEFORE_MARKET_OPEN"
+  },
+  "dashboard_allowed": true,
+  "note": "Trading scans/chart alerts are blocked outside market hours. Dashboard remains available for analysis when --with-dashboard is used."
+}
+{
+  "status": "DASHBOARD_IDLE_AFTER_TRADING_STOP",
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055",
+  "note": "Trading scans/execution are stopped. Dashboard remains active for analysis until you stop VS Code debug/run.",
+  "market_session": {
+    "now": "2026-06-06T00:15:35.955259+05:30",
+    "timezone": "Asia/Kolkata",
+    "market_open_time": "09:15",
+    "market_close_time": "15:30",
+    "is_market_hours": false,
+    "is_before_open": true,
+    "is_after_close": false,
+    "trading_scan_allowed": false,
+    "dashboard_allowed": true,
+    "reason": "BEFORE_MARKET_OPEN"
+  }
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+{
+  "status": "DASHBOARD_STILL_ACTIVE",
+  "trading_scan_allowed": false,
+  "dashboard_allowed": true,
+  "reason": "BEFORE_MARKET_OPEN",
+  "url": "http://127.0.0.1:8055"
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "INSTRUMENT_REFRESH_FAILED",
+  "reason": "RuntimeError: Kite client is not available; cannot refresh instrument master",
+  "cache_path": "data/instruments/kite_instruments.csv",
+  "exchange": "NFO",
+  "network_dependent": true
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "INSTRUMENT_REFRESH_FAILED",
+  "reason": "RuntimeError: Kite client is not available; cannot refresh instrument master",
+  "cache_path": "data/instruments/kite_instruments.csv",
+  "exchange": "NFO",
+  "network_dependent": true
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "INSTRUMENT_REFRESH_FAILED",
+  "reason": "RuntimeError: Kite client is not available; cannot refresh instrument master",
+  "cache_path": "data/instruments/kite_instruments.csv",
+  "exchange": "NFO",
+  "network_dependent": true
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "INSTRUMENT_REFRESH_FAILED",
+  "reason": "RuntimeError: Kite client is not available; cannot refresh instrument master",
+  "cache_path": "data/instruments/kite_instruments.csv",
+  "exchange": "NFO",
+  "network_dependent": true
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "INSTRUMENT_REFRESH_FAILED",
+  "reason": "RuntimeError: Kite client is not available; cannot refresh instrument master",
+  "cache_path": "data/instruments/kite_instruments.csv",
+  "exchange": "NFO",
+  "network_dependent": true
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "INSTRUMENT_REFRESH_FAILED",
+  "reason": "RuntimeError: Kite client is not available; cannot refresh instrument master",
+  "cache_path": "data/instruments/kite_instruments.csv",
+  "exchange": "NFO",
+  "network_dependent": true
+}
+[OptionEdge_AI] Console capture enabled -> data/logs/console/console_2026-06-06.log
+{
+  "status": "INSTRUMENT_REFRESH_FAILED",
+  "reason": "RuntimeError: Kite client is not available; cannot refresh instrument master",
+  "cache_path": "data/instruments/kite_instruments.csv",
+  "exchange": "NFO",
+  "network_dependent": true
+}

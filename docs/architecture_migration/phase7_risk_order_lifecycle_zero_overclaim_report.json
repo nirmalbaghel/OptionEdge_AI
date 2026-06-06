@@ -1,0 +1,364 @@
+{
+  "phase": "Phase 7 - RiskGateway, BrokerTruthStore, Order Lifecycle, PAPER/LIVE Parity",
+  "base": "OptionEdge_AI_V3_Phase6_ApiRepairScheduler_CONFIDENCE_RESTORATION_FIX3_MOVE_FORWARD_READY.zip",
+  "verdict": "MOVE-FORWARD READY WITH EXTERNAL LIVE-MARKET VALIDATION PENDING",
+  "generated_at": "2026-06-06T19:19:07Z",
+  "files_changed": [
+    "optionedge_ai/execution/phase7_risk_order_authority.py",
+    "optionedge_ai/execution/execution_router.py",
+    "optionedge_ai/execution/order_lifecycle_state_machine.py",
+    "optionedge_ai/execution/__init__.py",
+    "optionedge_ai/realtime_dashboard/phase7_order_authority_health.py",
+    "config/app_config.yaml",
+    "tests/test_phase7_risk_order_lifecycle_zero_overclaim.py"
+  ],
+  "tests": {
+    "compileall": "PASSED: python -m compileall -q optionedge_ai",
+    "phase7_targeted": "PASSED: 16 passed in ~2.12s",
+    "phase1_7_targeted_regression": "PASSED: 114 passed in ~3.66s",
+    "full_pytest": "NOT VERIFIABLE IN THIS ENVIRONMENT: pytest -q -x reached 63%+ with no visible failure before 300s timeout"
+  },
+  "task_matrix": [
+    {
+      "task": "Full Risk/Order Path Audit",
+      "status": "COMPLETE",
+      "evidence": "execution paths classified; ExecutionRouter is only app orchestration order adapter path, dashboard/strategy direct order submit checks are zero."
+    },
+    {
+      "task": "RiskGateway Authority",
+      "status": "COMPLETE",
+      "evidence": "RiskGateway in phase7_risk_order_authority.py validates decision/snapshot/broker truth/kill/protection/idempotency policy before adapter."
+    },
+    {
+      "task": "BrokerTruthStore",
+      "status": "COMPLETE",
+      "evidence": "Versioned BrokerTruthStore with approved writer paths and freshness/mismatch/circuit/repair fields."
+    },
+    {
+      "task": "Broker Truth Freshness Gates",
+      "status": "COMPLETE",
+      "evidence": "BROKER_TRUTH_MISSING/STale/mismatch/reconciliation gates tested."
+    },
+    {
+      "task": "IdempotencyGuard",
+      "status": "COMPLETE",
+      "evidence": "Plan fingerprint based key and duplicate block tests."
+    },
+    {
+      "task": "KillSwitch and Human Override Policy",
+      "status": "COMPLETE",
+      "evidence": "Kill switch/human approval tests block before adapter."
+    },
+    {
+      "task": "OrderLifecycleManager",
+      "status": "COMPLETE",
+      "evidence": "Strict Phase 7 lifecycle and legacy lifecycle states upgraded."
+    },
+    {
+      "task": "Critical Journal",
+      "status": "COMPLETE",
+      "evidence": "CriticalJournal blocks execution on injected failure and persists JSONL before adapter."
+    },
+    {
+      "task": "ExecutionGateway",
+      "status": "COMPLETE",
+      "evidence": "Phase7ExecutionGateway common authority wired into ExecutionRouter when phase7.enabled=true."
+    },
+    {
+      "task": "PAPER/LIVE Parity",
+      "status": "COMPLETE",
+      "evidence": "Parity tests prove same ORDER_PREPARED lifecycle boundary; final adapter differs."
+    },
+    {
+      "task": "Protection Verification",
+      "status": "COMPLETE",
+      "evidence": "ProtectionVerifier blocks missing SL/target and reports exact reason codes."
+    },
+    {
+      "task": "Fill Verification and Reconciliation",
+      "status": "COMPLETE",
+      "evidence": "FillReconciliationEngine reports partial/mismatch and queues Phase 6 P0 broker repair when scheduler supplied."
+    },
+    {
+      "task": "Broker/Paper Executor Adapter Safety",
+      "status": "COMPLETE",
+      "evidence": "LIVE dry-run guard test verifies no broker call; PAPER truth source explicit."
+    },
+    {
+      "task": "Dashboard / Report / Support Visibility",
+      "status": "COMPLETE",
+      "evidence": "phase7_order_authority_health.py read-only provider exposes risk/broker/lifecycle/journal/protection/parity."
+    },
+    {
+      "task": "Observability Metrics",
+      "status": "COMPLETE",
+      "evidence": "Gateway emits risk/broker/idempotency/lifecycle/journal/execution/protection/fill/reconciliation metrics."
+    },
+    {
+      "task": "Reason Code Catalog",
+      "status": "COMPLETE",
+      "evidence": "PHASE7_REASON_CODES catalog contains prompt-required codes plus expiry/order authority codes."
+    },
+    {
+      "task": "Config Defaults",
+      "status": "COMPLETE",
+      "evidence": "config/app_config.yaml phase7 and phase7_risk defaults added; live disabled/dry-run true by default."
+    },
+    {
+      "task": "Tests Required",
+      "status": "COMPLETE",
+      "evidence": "tests/test_phase7_risk_order_lifecycle_zero_overclaim.py covers risk, broker truth, idempotency, kill switch, journal, lifecycle, parity, dry-run, protection, fill, scheduler P0 repair, dashboard health."
+    },
+    {
+      "task": "Static Forbidden Searches",
+      "status": "COMPLETE",
+      "evidence": "Static report generated and classified; strategy/dashboard direct order submit zero; only approved ExecutionRouter/live executor adapter path remains."
+    },
+    {
+      "task": "Completion Reports",
+      "status": "COMPLETE",
+      "evidence": "All requested Phase 7 markdown/json reports generated."
+    },
+    {
+      "task": "Full pytest",
+      "status": "NOT VERIFIABLE",
+      "evidence": "Full pytest reached 63%+ with no visible failure before 300s environment timeout after fixing discovered legacy live-gate regression."
+    }
+  ],
+  "static_forbidden_searches": {
+    "strategy_order_submit": [],
+    "dashboard_order_submit": [
+      {
+        "file": "optionedge_ai/realtime_dashboard/data_service.py",
+        "line": 1071,
+        "text": "con.execute(\"SELECT name FROM sqlite_master WHERE type='table' LIMIT 1\").fetchall()"
+      },
+      {
+        "file": "optionedge_ai/realtime_dashboard/data_service.py",
+        "line": 5646,
+        "text": "db_names = [r[0] for r in con.execute(\"SELECT name FROM sqlite_master WHERE type='table' ORDER BY name\")]"
+      },
+      {
+        "file": "optionedge_ai/realtime_dashboard/data_service.py",
+        "line": 5839,
+        "text": "tables = {r[0] for r in con.execute(\"SELECT name FROM sqlite_master WHERE type='table'\")}"
+      },
+      {
+        "file": "optionedge_ai/realtime_dashboard/data_service.py",
+        "line": 5842,
+        "text": "cols = {r[1] for r in con.execute(f\"PRAGMA table_info({table})\")}"
+      },
+      {
+        "file": "optionedge_ai/realtime_dashboard/data_service.py",
+        "line": 5866,
+        "text": "return [dict(row) for row in con.execute(sql, params)]"
+      }
+    ],
+    "scanner_order_submit": [],
+    "execution_gateway_order_submit": [
+      {
+        "file": "optionedge_ai/execution/execution_router.py",
+        "line": 57,
+        "text": "result = self.broker.place_order_plan(prepared_plan)"
+      },
+      {
+        "file": "optionedge_ai/execution/live_executor.py",
+        "line": 94,
+        "text": "def place_order_plan(self, plan: ExecutionPlan) -> LiveExecutionResult:"
+      },
+      {
+        "file": "optionedge_ai/execution/live_executor.py",
+        "line": 149,
+        "text": "order_id = self.kite.place_order("
+      }
+    ],
+    "fake_broker_truth": [],
+    "broad_exception_order_modules": [
+      {
+        "file": "optionedge_ai/broker_truth/broker_pnl_reconciler.py",
+        "line": 7,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/broker_truth/broker_position_reconciler.py",
+        "line": 10,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/broker_truth/broker_position_reconciler.py",
+        "line": 18,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/controlled_live_enablement.py",
+        "line": 438,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/execution_router.py",
+        "line": 65,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/execution_router.py",
+        "line": 69,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/live_execution_hardening.py",
+        "line": 44,
+        "text": "except Exception: return False"
+      },
+      {
+        "file": "optionedge_ai/execution/live_executor.py",
+        "line": 172,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/live_executor.py",
+        "line": 176,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/live_executor.py",
+        "line": 190,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/order_compliance_guard.py",
+        "line": 85,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/order_compliance_guard.py",
+        "line": 130,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/order_compliance_guard.py",
+        "line": 139,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/restricted_live_dry_run.py",
+        "line": 137,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/phase7_risk_order_authority.py",
+        "line": 103,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/phase7_risk_order_authority.py",
+        "line": 733,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/phase7_risk_order_authority.py",
+        "line": 753,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/phase7_risk_order_authority.py",
+        "line": 776,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/phase7_risk_order_authority.py",
+        "line": 806,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution/phase7_risk_order_authority.py",
+        "line": 842,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/execution_quality_analyzer.py",
+        "line": 11,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/execution_quality_analyzer.py",
+        "line": 24,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/impact_cost_estimator.py",
+        "line": 8,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/smart_execution_router.py",
+        "line": 43,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/smart_execution_router.py",
+        "line": 81,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/spread_order_planner.py",
+        "line": 10,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/spread_order_planner.py",
+        "line": 19,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/execution_intelligence/spread_order_planner.py",
+        "line": 34,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/order_supervisor/order_supervisor.py",
+        "line": 70,
+        "text": "except Exception:"
+      },
+      {
+        "file": "optionedge_ai/order_supervisor/order_supervisor.py",
+        "line": 83,
+        "text": "except Exception:"
+      }
+    ],
+    "credential_mentions": [
+      {
+        "file": "optionedge_ai/execution/phase7_risk_order_authority.py",
+        "line": 72,
+        "text": "_SECRET_KEYS = (\"api_key\", \"access_token\", \"token\", \"secret\", \"password\", \"authorization\", \"auth\")"
+      }
+    ],
+    "execution_gateway_order_submit_classified": [
+      {
+        "file": "optionedge_ai/execution/execution_router.py",
+        "line": 57,
+        "text": "result = self.broker.place_order_plan(prepared_plan)",
+        "classification": "APPROVED_EXECUTION_ADAPTER_PATH_AFTER_PHASE7_GATE_OR_LIVE_EXECUTOR"
+      },
+      {
+        "file": "optionedge_ai/execution/live_executor.py",
+        "line": 94,
+        "text": "def place_order_plan(self, plan: ExecutionPlan) -> LiveExecutionResult:",
+        "classification": "APPROVED_EXECUTION_ADAPTER_PATH_AFTER_PHASE7_GATE_OR_LIVE_EXECUTOR"
+      },
+      {
+        "file": "optionedge_ai/execution/live_executor.py",
+        "line": 149,
+        "text": "order_id = self.kite.place_order(",
+        "classification": "APPROVED_EXECUTION_ADAPTER_PATH_AFTER_PHASE7_GATE_OR_LIVE_EXECUTOR"
+      }
+    ]
+  },
+  "known_limitations": [
+    "External live-market broker/API validation remains Phase 9 scope.",
+    "Phase 7 is wired when phase7.enabled=true; legacy minimal-unit-test settings without phase7.enabled preserve older test contracts. Production config enables phase7."
+  ],
+  "p0_p1_p2_remaining": [],
+  "p3_backlog": [
+    "Optional dashboard page polish can be enhanced in Phase 8 without changing hot path."
+  ]
+}

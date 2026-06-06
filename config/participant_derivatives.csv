@@ -1,0 +1,2 @@
+date,source,source_url,updated_at,fii_index_futures_net,fii_index_options_net,client_index_options_net,proprietary_index_options_net,participant_rows_json
+2026-06-06,NSE_AUTO_PARTICIPANT_OI,https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_05062026.csv,2026-06-06T00:14:39,0.0,0.0,0.0,0.0,[]

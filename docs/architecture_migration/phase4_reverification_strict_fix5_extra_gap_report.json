@@ -1,0 +1,31 @@
+{
+  "phase": "Phase 4 - CandleStateBuilder, MTFStateStore, FeatureStateStore",
+  "verdict": "STRICT_COMPLETE_AFTER_FIX5",
+  "extra_gaps_found": [
+    {
+      "gap": "FeatureStateStore published oi_delta=0.0 from candle-only inputs",
+      "severity": "HIGH",
+      "fix": "Publish explicit NOT_AVAILABLE_IN_CANDLE_STATE marker and source provenance instead of fake zero"
+    },
+    {
+      "gap": "MTF freshness policy was not timeframe-aware and could false-block valid closed 5m/15m/30m candles",
+      "severity": "HIGH",
+      "fix": "Use timeframe duration plus freshness grace for MTF staleness and mtf_ready_by_tf"
+    }
+  ],
+  "files_changed": [
+    "optionedge_ai/state_store/candle_feature_state.py",
+    "tests/test_candle_mtf_feature_state.py"
+  ],
+  "tests": {
+    "compileall": "PASSED",
+    "targeted_phase1_to_phase4_regression": "115 passed in 1.66s"
+  },
+  "static_checks": {
+    "historical_data_in_orchestration_runtime_state_store": "NO_MATCHES",
+    "_build_mtf_from_kite_in_orchestration_runtime_state_store": "NO_MATCHES",
+    "build_mtf_snapshot_in_orchestration_runtime": "NO_MATCHES",
+    "fake_oi_pcr_default_patterns": "NO_MATCHES"
+  },
+  "remaining_boundary": "Live market-day proof and Phase 5-9 integration remain pending scope."
+}

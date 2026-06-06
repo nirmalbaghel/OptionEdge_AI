@@ -1,0 +1,23 @@
+{
+  "phase": "Phase 4 - CandleStateBuilder, MTFStateStore, and FeatureStateStore",
+  "verdict": "STRICT_COMPLETE_AFTER_FIX2",
+  "additional_weak_point_found": "MTF/feature hard-block reason codes were present in prepared state but were not promoted into DataQualityReport.fatal for immediate fail-fast data-quality rejection.",
+  "fixes": [
+    "Promoted Phase 4 hard-block layers and exact reason codes into DataQualityReport.fatal.",
+    "Promoted Phase 4 degraded reason codes into DataQualityReport.warnings.",
+    "Added diagnostics for phase4_hard_block_layers, phase4_degraded_layers, and phase4_reason_codes.",
+    "Added test proof that missing MTF sets bundle.data_quality.approved=false and includes MTF_5M_NOT_READY in fatal reasons."
+  ],
+  "changed_files": [
+    "optionedge_ai/orchestration/decision_pipeline.py",
+    "tests/test_phase4_mtf_feature_runtime_integration.py",
+    "docs/architecture_migration/phase4_reverification_strict_fix2_report.md",
+    "docs/architecture_migration/phase4_reverification_strict_fix2_report.json"
+  ],
+  "test_result": "111 passed in 1.49s",
+  "static_forbidden_checks": {
+    "historical_data_in_orchestration_runtime_state_store": "NO_MATCHES",
+    "build_mtf_snapshot_in_orchestration_runtime": "NO_MATCHES"
+  },
+  "remaining_phase4_known_blocking_gaps": []
+}

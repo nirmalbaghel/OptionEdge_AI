@@ -1,0 +1,202 @@
+{
+  "schema_version": "5.0.0",
+  "generated_at": "2026-06-06T00:15:27.575440",
+  "trading_enabled": true,
+  "kill_switch_active": false,
+  "kill_switch_reason": "",
+  "mode": "PAPER",
+  "last_decision_id": "",
+  "open_trade_ids": [],
+  "pending_order_ids": [],
+  "broker_position_signature": "",
+  "last_recovery_status": "APPROVED",
+  "events": [
+    {
+      "event_id": "2f73dedc-02de-41b4-8a27-292a085a5656",
+      "timestamp": "2026-06-04T01:08:36.203912",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "88badd24-6e5d-4fea-a13a-38b41bdf4ffe",
+      "timestamp": "2026-06-04T04:04:22.585755",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "2a8b0eba-2b9e-4108-ae35-e339ca0f0a6f",
+      "timestamp": "2026-06-04T10:56:57.076709",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "00b334d6-a612-46b7-88ec-8c797b79d8d2",
+      "timestamp": "2026-06-04T12:21:33.292198",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "99db6249-df65-4518-ac25-7856d0675ea3",
+      "timestamp": "2026-06-04T12:30:47.300765",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "ee3f836c-1551-422a-9658-fab62a78b3a1",
+      "timestamp": "2026-06-04T12:37:01.925844",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "e0377769-6acc-4032-9f4e-3d7d372284d3",
+      "timestamp": "2026-06-04T12:39:05.391437",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "9c0d35c6-d6e2-41fd-b2c5-8359fab9806f",
+      "timestamp": "2026-06-04T13:33:45.679006",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "17190514-48d6-4ccd-91c2-7645532ad10c",
+      "timestamp": "2026-06-04T15:17:59.153281",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "0b2d5ea2-9e83-4df9-86b5-a60dcb1d05de",
+      "timestamp": "2026-06-04T15:19:48.028701",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "b2d5f0fa-f3ab-4b9c-a28e-b09271b2aa77",
+      "timestamp": "2026-06-04T19:27:15.069988",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "b2bdf756-7fd9-495a-83f3-81144682df84",
+      "timestamp": "2026-06-04T19:46:39.703305",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "15eab213-7a69-4f53-867c-80b695e1f9e2",
+      "timestamp": "2026-06-04T19:54:53.108404",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "181ab8b8-3a56-4e18-8dd8-cfcb68a56923",
+      "timestamp": "2026-06-05T13:54:40.752104",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "0d9b1570-95a5-4f1c-8e50-a0698541c44d",
+      "timestamp": "2026-06-05T16:20:34.072409",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "c6cae153-6060-4d4f-b6da-dfe7a69ad3da",
+      "timestamp": "2026-06-05T17:41:06.025851",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    },
+    {
+      "event_id": "1ef3e6c7-a986-4a3d-9291-5543ff3a983d",
+      "timestamp": "2026-06-06T00:15:27.575440",
+      "category": "DISASTER_RECOVERY",
+      "message": "Boot recovery check completed",
+      "payload": {
+        "approved": true,
+        "reasons": [],
+        "actions": []
+      }
+    }
+  ]
+}

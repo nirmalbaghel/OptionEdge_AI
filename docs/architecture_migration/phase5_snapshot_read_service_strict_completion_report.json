@@ -1,0 +1,38 @@
+{
+  "phase": "Phase 5 - SnapshotReadService Final Integration and Hot Path Purge",
+  "status": "COMPLETE",
+  "base_source": "OptionEdge_AI_V3_Phase4_Candle_MTF_FeatureState_REVERIFIED_STRICT_COMPLETE_FIX5.zip",
+  "evidence": {
+    "changed_files": [
+      "optionedge_ai/state_store/decision_snapshot.py",
+      "optionedge_ai/state_store/__init__.py",
+      "optionedge_ai/orchestration/decision_pipeline.py",
+      "optionedge_ai/orchestration/app_orchestrator.py",
+      "tests/test_phase5_snapshot_read_service_final_integration.py"
+    ],
+    "compile": "PASSED",
+    "phase5_tests": "4 passed in 0.26s",
+    "targeted_regression": "119 passed in 1.72s",
+    "full_pytest": "NOT_VERIFIABLE_TIMEOUT_AFTER_66_PERCENT_NO_VISIBLE_FAILURE"
+  },
+  "acceptance_criteria": {
+    "SnapshotReadService is final current-decision input source": "COMPLETE",
+    "LiveSnapshotProvider.get_snapshot unreachable from scan-cycle decision path": "COMPLETE",
+    "Runtime reports prove zero forbidden calls during decision": "COMPLETE",
+    "Deadline fail-fast diagnostic-only behavior": "COMPLETE",
+    "Snapshot read p95 under 250ms in synthetic state-store conditions": "COMPLETE"
+  },
+  "runtime_proof_metrics_required": {
+    "scan_time_kite_quote_calls": 0,
+    "scan_time_historical_calls": 0,
+    "scan_time_live_snapshot_provider_calls": 0,
+    "scan_time_dashboard_write_calls": 0,
+    "scan_time_repair_wait_ms": 0
+  },
+  "known_boundaries": [
+    "Real market-day validation remains Phase 9",
+    "Full API repair ownership remains Phase 6",
+    "Risk/Broker/PAPER-LIVE execution parity remains Phase 7",
+    "Dashboard async/backpressure/error telemetry remains Phase 8"
+  ]
+}

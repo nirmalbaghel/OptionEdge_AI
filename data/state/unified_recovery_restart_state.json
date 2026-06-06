@@ -1,0 +1,30 @@
+{
+  "last_result": {
+    "broker_reconciled": true,
+    "capital_resync_required": false,
+    "correlation_id": "COR-96E5BF624BB7122E4A",
+    "dynamic_data_only": true,
+    "fake_dummy_data": false,
+    "hard_gate_contract": "new PAPER/LIVE trades must wait when recovery_status is RECOVERY_REQUIRED, RECOVERY_FAILED, or PROTECTION_MISSING_AFTER_RESTART",
+    "instrument": "NIFTY",
+    "last_truth_snapshot_restored": true,
+    "open_position_count": 0,
+    "orphan_state_count": 0,
+    "paper_live_scope": "PAPER_AND_LIVE_SAME_RECOVERY_RESTART_TRUTH",
+    "pending_order_count": 0,
+    "recovery_action": "ALLOW_IF_OTHER_GATES_PASS",
+    "recovery_checkpoint": "RECOVERY_COMPLETE",
+    "recovery_contract": "startup broker reconciliation -> open trade recovery -> pending order recovery -> SL/target protection verification -> capital resync -> last truth snapshot restore",
+    "recovery_reason": "Startup/broker reconciliation is clean; open trades, pending orders, protection, capital and last truth snapshot are recovery-ready.",
+    "recovery_score": 100.0,
+    "recovery_status": "RECOVERY_READY",
+    "schema_version": "11.28.62",
+    "source_category": "unified_recovery_readiness",
+    "startup_reconciliation_required": false,
+    "timestamp": "2026-06-07T01:05:11+05:30",
+    "truth_id": "UTH-f01a9e0d01200160",
+    "truth_layer": "RECOVERY_RESTART_TRUTH",
+    "unprotected_position_count": 0
+  },
+  "updated_at": "2026-06-07T01:05:11+05:30"
+}

@@ -1,0 +1,42 @@
+$ python -m compileall -q optionedge_ai
+exit_code=0
+
+$ python -m pytest -q focused regression/load suite
+........................................................................ [ 87%]
+..........                                                               [100%]
+82 passed in 3.36s
+exit_code=0
+
+$ python -m optionedge_ai.main --help
+exit_code=0
+usage: main.py [-h] [--config CONFIG] [--once] [--refresh-instruments]
+               [--manual-command {CANCEL_ALL_ORDERS,CLEAR_KILL_SWITCH,DISABLE_INSTRUMENT,DISABLE_STRATEGY,ENABLE_INSTRUMENT,ENABLE_STRATEGY,FORCE_SQUARE_OFF,KILL_SWITCH,PAUSE_TRADING,RESUME_TRADING}]
+               [--init-trade-db] [--trade-db-summary] [--reason REASON]
+               [--test-alert] [--test-telegram] [--validation-dashboard]
+               [--dashboard-from DASHBOARD_FROM] [--dashboard-to DASHBOARD_TO]
+               [--dashboard-mode DASHBOARD_MODE]
+               [--dashboard-instrument DASHBOARD_INSTRUMENT]
+               [--dashboard-output DASHBOARD_OUTPUT] [--dashboard-server]
+
+$ timeout 25s python -m optionedge_ai.main --config config/app_config.yaml --once
+exit_code=1
+  }
+}
+
+🚨 OptionEdge_AI Alert
+Severity: FATAL
+Category: CONFIG
+Message: broker: PAPER requires Kite API key and access token because even PAPER mode uses real live market data
+Time: 2026-06-02T07:06:42.463700
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/data/oe131_work/optionedge_ai/main.py", line 363, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/oe131_work/optionedge_ai/main.py", line 137, in main
+    app = AppOrchestrator(settings)
+  File "/mnt/data/oe131_work/optionedge_ai/orchestration/app_orchestrator.py", line 90, in __init__
+    raise ValueError("Configuration validation failed: " + "; ".join(report.fatal_messages()))
+ValueError: Configuration validation failed: broker: PAPER requires Kite API key and access token because even PAPER mode uses real live market data

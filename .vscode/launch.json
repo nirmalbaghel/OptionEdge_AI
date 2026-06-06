@@ -1,0 +1,178 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OptionEdge_AI - Continuous Paper + Browser Dashboard",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--with-dashboard"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "OptionEdge_AI - Continuous Paper Mode",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "OptionEdge_AI - Once",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--once"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "OptionEdge_AI - Test Alert",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--test-alert"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "OptionEdge_AI - Validation Dashboard",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--validation-dashboard"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "OptionEdge_AI - Browser Dashboard Server",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--dashboard-server",
+        "--dashboard-auth-mode",
+        "login",
+        "--dashboard-landing-page",
+        "tradingwarroom",
+        "--runtime-mode",
+        "PAPER"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "OptionEdge_AI - Restricted Live Dry Run",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--with-dashboard"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "OptionEdge_AI - Refresh Zerodha Instruments",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--refresh-instruments"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "OptionEdge_AI - Refresh External Context",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--refresh-context"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "OptionEdge_AI - ADMIN Direct Dashboard + Auto PAPER Scan",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--dashboard-server",
+        "--dashboard-auth-mode",
+        "admin-direct",
+        "--dashboard-landing-page",
+        "tradingwarroom",
+        "--runtime-mode",
+        "PAPER",
+        "--auto-start-scan"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "OptionEdge_AI - Admin Direct Continuous Paper + Dashboard",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "optionedge_ai.main",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--config",
+        "config/app_config.yaml",
+        "--with-dashboard",
+        "--dashboard-auth-mode",
+        "admin-direct",
+        "--dashboard-landing-page",
+        "tradingwarroom",
+        "--runtime-mode",
+        "PAPER",
+        "--auto-start-scan"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "phase": "Phase 1 - Instrument Universe and Subscription Lifecycle",
+  "status": "COMPLETE",
+  "reverified": true,
+  "completion_basis": "DOCX acceptance criteria + code inspection + targeted tests",
+  "fixed_gap": "Lifecycle transition hardening for ATM shift, expiry rollover, reconnect, and selected-leg change: mark WARMING before promotion.",
+  "evidence_files": [
+    "optionedge_ai/data/instrument_universe.py",
+    "optionedge_ai/data/subscription_planner.py",
+    "optionedge_ai/orchestration/app_orchestrator.py",
+    "optionedge_ai/orchestration/decision_pipeline.py",
+    "tests/test_instrument_universe_store.py",
+    "tests/test_phase1_instrument_universe_runtime_integration.py"
+  ],
+  "tests": {
+    "compileall": "PASSED",
+    "targeted_regression": "92 passed in 3.98s"
+  },
+  "acceptance_criteria": {
+    "InstrumentUniverseStore exists and runtime preparation uses it": "COMPLETE",
+    "SubscriptionPlanner integrated": "COMPLETE",
+    "Decision path reads universe snapshot version without resolving instruments": "COMPLETE",
+    "Missing invalid universe returns exact reason not generic NO_TRADE": "COMPLETE",
+    "scan_time_instrument_resolve_calls equals zero": "COMPLETE",
+    "transition events mark WARMING before promotion": "COMPLETE"
+  },
+  "limitations": [
+    "Full market-day WebSocket/live runtime validation remains external/later-phase validation."
+  ]
+}

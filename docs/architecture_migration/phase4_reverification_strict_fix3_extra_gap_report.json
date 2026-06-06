@@ -1,0 +1,24 @@
+{
+  "phase": "Phase 4",
+  "verdict": "STRICT_COMPLETE_AFTER_FIX3",
+  "extra_gap_found": "MTFStateStore did not enforce freshness_limit_ms at publish time, allowing stale closed candles to look READY.",
+  "fixes": [
+    "Added MTFStateStore._apply_freshness_policy",
+    "MTFStateStore.publish now hard-blocks stale required timeframes",
+    "Added exact MTF_REQUIRED_TIMEFRAME_STALE reason code",
+    "Added regression test for stale required timeframe hard-block"
+  ],
+  "tests": {
+    "compileall": "PASSED",
+    "targeted_regression": "112 passed in 1.97s",
+    "full_pytest": "NOT_RUN_IN_THIS_FIX3_RECHECK"
+  },
+  "files_changed": [
+    "optionedge_ai/state_store/candle_feature_state.py",
+    "tests/test_candle_mtf_feature_state.py"
+  ],
+  "remaining_limitations": [
+    "Full market-day validation remains Phase 9",
+    "Final SnapshotReadService integration remains Phase 5"
+  ]
+}

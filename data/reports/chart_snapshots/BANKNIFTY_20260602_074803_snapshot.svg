@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="100%" height="100%" fill="#0f172a"/><text x="40" y="70" fill="#e2e8f0" font-size="26" font-family="Segoe UI">BANKNIFTY Chart Snapshot</text><text x="40" y="130" fill="#94a3b8" font-size="18" font-family="Segoe UI">No OHLC candles available for this selected symbol/timeframe.</text><text x="40" y="170" fill="#94a3b8" font-size="16" font-family="Segoe UI">Fetch Kite historical data or wait for live candles before requesting chart snapshot.</text></svg>

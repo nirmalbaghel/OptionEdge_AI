@@ -1,0 +1,25 @@
+[
+  {
+    "auth_session_id": "admin_direct_cli",
+    "runtime_session_id": "ses_3f087145ff92cd180e23",
+    "username": "Admin",
+    "role": "ADMIN",
+    "runtime_status": "AUTO_PAPER_REQUESTED",
+    "started_at": "2026-06-06T19:35:04.813253+00:00",
+    "stopped_at": "",
+    "stop_reason": "",
+    "cleanup_status": "",
+    "runtime_policy": "admin_direct_paper_only",
+    "selected_symbols": [
+      "NIFTY",
+      "BANKNIFTY"
+    ],
+    "trading_mode": "PAPER",
+    "config_updated": false,
+    "notes": [
+      "VS_CODE_PROFILE_OR_CLI",
+      "CONTROL_NOT_WIRED_NO_RAW_MAIN_PY",
+      "NO_BROKER_ORDER_CALL"
+    ]
+  }
+]

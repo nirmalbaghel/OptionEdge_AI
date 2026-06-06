@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "file": "optionedge_ai/orchestration/app_orchestrator.py",
+      "line": 3032,
+      "pattern": ".ltp(",
+      "text": "prices = self.broker.ltp(symbols) or {}",
+      "classification": "REVIEWED_NOT_DECISION_HOT_PATH"
+    },
+    {
+      "file": "optionedge_ai/orchestration/post_decision_event_bus.py",
+      "line": 251,
+      "pattern": "time.sleep(",
+      "text": "time.sleep(0.01)",
+      "classification": "POST_DECISION_OR_BACKGROUND"
+    },
+    {
+      "file": "optionedge_ai/orchestration/post_decision_event_bus.py",
+      "line": 479,
+      "pattern": "time.sleep(",
+      "text": "time.sleep(0.01)",
+      "classification": "POST_DECISION_OR_BACKGROUND"
+    }
+  ]
+}

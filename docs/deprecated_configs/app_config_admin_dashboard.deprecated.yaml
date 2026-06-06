@@ -1,0 +1,1696 @@
+app:
+  name: OptionEdge_AI
+  mode: PAPER
+  timezone: Asia/Kolkata
+broker:
+  name: ZERODHA
+  api_key: ''
+  access_token: ''
+  use_websocket: true
+  websocket_reconnect: true
+  instrument_exchange: NFO
+  instrument_cache_path: data/instruments/kite_instruments.csv
+  refresh_instruments_on_start: false
+  auto_refresh_instruments_if_stale: true
+  instrument_master_max_age_minutes: 1440
+  block_trading_when_instrument_master_stale: true
+  api_timeout_seconds: 2
+  quote_timeout_seconds: 2
+data:
+  skip_mtf_when_data_unsafe: true
+  data_unsafe_alert_cooldown_seconds: 300
+  allow_last_trade_time_as_quote_timestamp: false
+  source: KITE
+  allow_demo_fallback: false
+runtime:
+  continuous: true
+  scan_interval_seconds: 30
+  parallel_symbol_scan_enabled: true
+  parallel_symbol_scan_workers: 2
+  console_scan_verbosity: slow_only
+  print_symbol_scan_started: false
+  print_symbol_scan_completed: true
+  max_symbol_scan_seconds: 8
+  warn_symbol_scan_seconds: 2
+  max_cycle_scan_seconds: 20
+  enforce_symbol_scan_timeout: true
+  enforce_kite_quote_timeout: true
+  print_live_snapshot_stage_progress: true
+  max_runtime_minutes: 360
+  stop_new_trades_after: '15:10'
+  force_squareoff_after: '15:20'
+  market_open_time: 09:15
+  market_close_time: '15:30'
+  market_timezone: Asia/Kolkata
+  enforce_market_hours: true
+  block_scans_outside_market_hours: true
+  stop_continuous_after_market_close: true
+  allow_after_market_analysis: false
+  allow_dashboard_after_hours: true
+  keep_dashboard_alive_after_market_close: true
+  dashboard_idle_heartbeat_seconds: 60
+  suppress_stale_candle_alerts_after_close: true
+storage:
+  type: CSV
+  csv:
+    base_path: data/logs
+  db:
+    url: sqlite:///data/optionedge_ai.db
+    trade_audit_enabled: true
+    init_schema_on_start: true
+instruments:
+  enabled:
+  - NIFTY
+  - BANKNIFTY
+  default: BANKNIFTY
+  exchange: NFO
+  product: MIS
+  lot_sizes:
+    NIFTY: 65
+    BANKNIFTY: 30
+quantity_safety:
+  enabled: true
+  source_priority:
+  - broker_instrument_master
+  - resolved_tradingsymbol_metadata
+  fail_closed_on_missing_lot_size: true
+  reject_invalid_quantity_multiple: true
+  require_equal_lots_across_spread_legs: true
+  dashboard_show_total_leg_quantity_as_diagnostic_only: true
+timeframes:
+  base: 1m
+  primary: 5m
+  confirmation:
+  - 3m
+  - 15m
+  - 30m
+  - 1h
+  - 1d
+zone_oi_flow:
+  enabled: true
+  symbols:
+  - NIFTY
+  - BANKNIFTY
+  zone:
+    timeframes:
+    - 30m
+    - 15m
+    - 5m
+    - 3m
+    - 1m
+    min_displacement_atr: 1.15
+    max_base_candles: 3
+    max_retests: 2
+    freshness_decay_per_retest: 12.0
+    min_zone_rr: 1.15
+    flip_confirmation_candles: 2
+  oi_flow:
+    enabled: true
+    snapshot_lookback: 2
+    atm_strikes_per_side: 3
+    min_oi_change_pct: 3.0
+    min_volume_confirmation: 1.0
+    max_bid_ask_spread_pct: 5.0
+    min_data_quality_score: 60.0
+    covering_only_confidence_penalty: 18.0
+    call_writing_near_supply_block_threshold: 62.0
+    put_writing_near_demand_block_threshold: 62.0
+  context:
+    enabled: true
+    cpr:
+      enabled: true
+    pivot:
+      enabled: true
+    vwap:
+      enabled: true
+    opening_range:
+      enabled: true
+      minutes: 15
+    market_profile:
+      enabled: true
+    day_type:
+      enabled: true
+    min_data_quality_score: 50.0
+  order_flow:
+    enabled: true
+    volume_expansion_mult: 1.5
+    volume_dryup_mult: 0.65
+    absorption_volume_mult: 1.6
+    climax_volume_mult: 2.6
+    min_proxy_confidence: 50.0
+    low_volume_breakout_penalty: 16.0
+    max_runtime_ms: 50
+  trap:
+    enabled: true
+    fake_breakout_confirmation_candles: 2
+    stop_hunt_wick_ratio: 0.45
+    covering_chase_penalty: 18.0
+    trap_block_threshold: 78.0
+    trap_wait_threshold: 58.0
+  risk_premium:
+    enabled: true
+    min_rr_to_next_zone: 1.15
+    max_premium_to_expected_move_ratio: 0.45
+    max_bid_ask_spread_pct: 5.0
+    min_liquidity_score: 55.0
+    high_theta_decay_threshold: 70.0
+    iv_crush_warning_threshold: 65.0
+    premium_trap_block_threshold: 76.0
+    premium_trap_wait_threshold: 54.0
+  expiry:
+    enabled: true
+    same_day_expiry_debit_block: true
+    near_expiry_hours: 8
+    high_gamma_theta_risk_threshold: 70.0
+    use_max_pain_only_if_published: true
+    expiry_risk_block_threshold: 74.0
+    expiry_risk_wait_threshold: 52.0
+  exit:
+    enabled: true
+    spread_collapse_hard_exit_pct: 80.0
+    spread_collapse_warning_pct: 40.0
+    require_fill_verified: true
+    require_protection_verified: true
+    stale_price_blocks_exit_optimism: true
+    max_hold_without_reason_seconds: 60
+  strategy_risk:
+    enabled: true
+    block_short_premium_on_small_capital: true
+    require_broker_margin_truth: true
+    require_max_loss_truth: true
+    max_risk_to_capital_pct: 2.0
+    block_event_day_short_premium: true
+  advanced_context:
+    enabled: true
+    max_pain:
+      enabled: true
+      use_only_if_published: true
+      max_distance_pct_for_magnet: 0.35
+      min_reliability_score: 60.0
+      expiry_magnet_wait_threshold: 55.0
+      expiry_magnet_block_threshold: 78.0
+    vix:
+      enabled: true
+      require_published_source: true
+      low_vol_threshold: 11.0
+      high_vol_threshold: 18.0
+      extreme_vol_threshold: 25.0
+      spike_pct_threshold: 8.0
+      cooldown_pct_threshold: -6.0
+      min_source_reliability: 60.0
+      iv_vix_divergence_threshold: 8.0
+    volatility:
+      enabled: true
+      realized_compression_threshold: 0.45
+      iv_compression_threshold: 25.0
+      expansion_threshold: 1.8
+      breakout_readiness_threshold: 58.0
+      fake_breakout_risk_threshold: 58.0
+    fusion:
+      enabled: true
+      block_threshold: 76.0
+      wait_threshold: 52.0
+      reduce_threshold: 34.0
+  performance:
+    max_runtime_ms: 50
+  replay:
+    no_lookahead_required: true
+  acceptance:
+    enabled: true
+    require_all_patch_fields: true
+    fail_on_dummy_values: true
+    require_no_lookahead: true
+    max_missing_optional_contexts: 4
+    performance_max_runtime_ms: 75
+option_chain:
+  strikes_around_atm: 4
+  max_strikes_around_atm: 8
+  strike_window: 4
+  min_rows: 8
+greeks:
+  risk_free_rate: 0.065
+  fallback_iv: 0.18
+strategy:
+  enabled_all: true
+  min_final_score: 65.0
+  max_candidates: 12
+  enabled: []
+  executable:
+    enabled:
+    - bull_call_spread
+    - bear_put_spread
+    - debit_spread_momentum
+    - bear_call_spread
+    - bull_put_spread
+    - iron_condor
+    - iron_fly
+    blocked:
+    - gamma_scalping
+    - synthetic_future_arbitrage
+    - ratio_spread
+    - expiry_pinning
+    - delta_neutral_short_straddle
+    - delta_neutral_short_strangle
+  synthetic_future_arbitrage:
+    enabled: false
+    dedicated_executor_enabled: false
+    require_confirmed_edge: true
+capital:
+  small_capital:
+    max_risk_per_trade_pct: 1.0
+    max_capital_per_trade_pct: 8.0
+    max_trades_per_day: 2
+    max_lots: 1
+    no_averaging: true
+    no_revenge_reentry: true
+    defined_risk_only: true
+risk_reward:
+  minimum_rr: 1.2
+  preferred_rr: 1.5
+  reject_below_rr: 1.0
+  min_probability_of_profit: 0.45
+  slippage_pct: 0.15
+risk:
+  paper_margin_mode: SIMULATED
+  simulated_capital: 200000
+  block_paper_on_broker_margin_unknown: false
+  max_daily_loss_pct: 1.0
+  max_trade_risk_pct: 0.25
+  max_trades_per_day: 5
+  max_consecutive_losses: 2
+  max_open_positions: 2
+  max_lots_per_trade: 1
+  max_short_option_quantity: 100
+  max_spread_pct: 1.2
+  min_liquidity_score: 50
+  stale_feed_seconds: 5
+  emergency_squareoff: true
+  max_abs_delta: 500
+  max_abs_gamma: 5
+  max_abs_vega: 5000
+  max_margin_utilization_pct: 80
+  require_positive_margin: true
+execution:
+  require_manual_confirmation_live: true
+  mode: PAPER
+  allow_real_orders: false
+  dry_run_live_orders: true
+  policy: LIMIT_FIRST
+  order_type: LIMIT
+  product: MIS
+  variety: regular
+  validity: DAY
+  limit_price_buffer_pct: 0.2
+  no_market_fallback: true
+  paper_fill_model: MID_OR_LTP
+  require_symbol_resolution_before_execution: true
+  hedge_first_required: true
+  hedge_first_execution: true
+  require_hedge_fill_confirmation: true
+  live_prefer_limit_orders: true
+  live_fill_timeout_seconds: 8
+  live_poll_interval_seconds: 0.5
+  max_order_retry: 2
+  order_timeout_seconds: 8
+live_safety:
+  max_live_lots_per_trade: 1
+news_events:
+  enabled: true
+  high_impact_event_lock_minutes_before: 30
+  high_impact_event_lock_minutes_after: 20
+  manual_calendar_path: config/manual_events.csv
+post_decision_side_effects:
+  async_no_execution: true
+  max_workers: 1
+logging:
+  hot_path_async:
+    enabled: true
+    queue_maxsize: 50000
+    flush_batch_size: 500
+    flush_interval_seconds: 0.25
+    warning_threshold_ms: 25
+    categories:
+    - decisions
+    - decision_summary
+    - chart_intelligence
+    - volatility_intelligence
+    - volatility_surface
+    - volatility_skew
+    - volatility_term_structure
+    - candles
+    - market_prediction
+    - prediction_risk
+    - professional_context
+    - risk
+    - portfolio_risk
+    - portfolio_exposure
+    - portfolio_stress
+    - decision_intelligence
+    - ai_shadow
+    - ai_feature_store
+    - strike_selection
+    - risk_reward
+    - quant_scenario
+    - scenario_payoff
+    - trade_candidates
+    - data_feed_recovery
+    - chart_events
+    - strategy_rejection_matrix
+    - post_decision_writer
+    - decision_raw
+    - professional_context_raw
+    - daily_activity_summary
+    force_sync_categories:
+    - executions
+    - orders
+    - broker_reconciliation
+    - broker_reconciliation_hard_gate
+    - capital_events
+    - capital_consistency
+    - lot_size_validation
+    - data_truth
+    - data_truth_legs
+    - kill_switch
+    - manual_control
+    - live_readiness_checklist
+    - position_lifecycle
+    - partial_exit
+    - exit_orders
+    - alerts
+    - unified_data_truth
+    - instrument_master_freshness
+    - position_reconciliation_repair
+    - recovery
+  save_decision_logs: true
+  save_trade_logs: true
+  save_risk_logs: true
+  save_market_snapshots: true
+  save_learning_dataset: true
+  console_capture:
+    enabled: true
+    include_stdout: true
+    include_stderr: true
+    log_dir: data/logs/console
+    use_combined_file: true
+    combined_prefix: console
+    include_timestamp: false
+    max_line_chars: 20000
+    print_startup_banner: true
+state_store:
+  runtime_state_path: data/state/runtime_state.json
+manual_control:
+  command_path: data/control/manual_command.json
+  audit_path: data/control/manual_command_history.jsonl
+recovery:
+  run_boot_check: true
+  pause_on_open_positions_at_boot: true
+order_supervisor:
+  max_open_age_seconds: 30
+chart_intelligence:
+  enabled: true
+  timeframes:
+  - 1m
+  - 3m
+  - 5m
+  - 15m
+  - 30m
+  - 1h
+  - 1d
+  indicator_context:
+    enabled: true
+    rsi_period: 14
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+    adx_period: 14
+    ma_fast: 20
+    ma_mid: 50
+    ma_slow: 200
+  price_action_context:
+    enabled: true
+    detect_gap_behavior: true
+    detect_trend_exhaustion: true
+    detect_weak_breakouts: true
+    detect_impulse_pullback_phase: true
+  alerts:
+    enabled: true
+    log_all_updates: true
+    db_enabled: true
+    dashboard_popup_enabled: true
+    telegram_notify_enabled: true
+    notify_on_every_chart_update: false
+    alert_on_initial_snapshot: false
+    alert_on_direction_change: true
+    alert_on_smc_major_conflict: true
+    alert_on_high_confidence_pattern: true
+    alert_on_chart_approval_change: true
+    score_change_threshold: 12
+    high_confidence_pattern_threshold: 74
+    min_popup_severity: INFO
+    min_telegram_severity: INFO
+    alert_only_market_hours: true
+    suppress_after_market_close: true
+    suppress_before_market_open: true
+  smart_money_chart:
+    enabled: true
+    mode: BALANCED
+    hard_reject_on_major_conflict: true
+    min_confidence_for_hard_reject: 75
+    score_weight: 12
+    strict_mode_enabled: false
+    use_as_confirmation_not_trigger: true
+  primary_timeframe: 5m
+  higher_timeframe: 15m
+  execution_timeframe: 1m
+  require_mtf_confirmation: true
+  reject_low_confidence_patterns: true
+  max_score_weight: 15
+  min_candles: 20
+  max_candles_per_tf: 160
+  lookback_days: 3
+  max_logged_signals: 30
+telegram:
+  enabled: true
+  bot_token: ''
+  chat_id: ''
+  min_severity: WARNING
+  categories: []
+  timeout_seconds: 8
+  parse_mode: ''
+  disable_web_page_preview: true
+  ssl_verify: true
+  use_certifi: true
+  ca_bundle_path: ''
+  send_startup_alert: false
+  send_decision_alerts: true
+  send_no_trade_alerts: true
+  send_trade_execution_alerts: true
+notifications:
+  enabled: true
+  global_min_severity: WARNING
+  muted_categories: []
+  enabled_categories: []
+  console:
+    enabled: true
+    min_severity: INFO
+    categories: []
+  telegram:
+    enabled: true
+    bot_token: ''
+    chat_id: ''
+    min_severity: WARNING
+    categories: []
+    timeout_seconds: 2
+    async_delivery_enabled: true
+    async_non_critical_only: true
+    async_queue_maxsize: 500
+    force_sync_categories:
+    - ORDER_EXECUTED
+    - TRADE_ENTERED
+    - TRADE_EXITED
+    - SL_HIT
+    - TARGET_HIT
+    - LIVE_ORDER_REJECTED
+    - BROKER_DESYNC_FATAL
+    - KILL_SWITCH_TRIGGERED
+    - POSITION_MISMATCH
+    - PROTECTION_MISSING
+    - SUPERVISOR
+    - LIVE_READINESS
+    parse_mode: ''
+    disable_web_page_preview: true
+    ssl_verify: true
+    use_certifi: true
+    ca_bundle_path: ''
+    send_startup_alert: false
+    send_decision_alerts: true
+    send_no_trade_alerts: true
+    send_trade_execution_alerts: true
+  alert_logger:
+    enabled: true
+    channels:
+    - CSV
+    - DB
+    csv_path: data/logs/alert_audit
+    db_url: sqlite:///data/optionedge_ai.db
+  rate_limits:
+    max_per_minute: 18
+    suppress_duplicate_seconds: 180
+  telegram_test_mode: false
+  telegram_alert_intelligence:
+    enabled: true
+    market_hours_only: true
+    critical_anytime: true
+    high_value_categories:
+    - TRADE_EXECUTED
+    - TRADE_EXECUTION
+    - TRADE_EXITED
+    - TRADE_SETUP_FORMING
+    - MARKET_TRADE_WORTHY
+    - TRADE_REJECTED_EXPLAINED
+    - TRADE_DECISION_NO_TRADE
+    - OPEN_TRADE_HEALTH_CHANGED
+    - PROTECTION_VERIFICATION_FAILED
+    - BROKER_RECONCILIATION_FAILED
+    - BROKER_DESYNC
+    - DATA_TRUTH_BLOCK
+    - POST_CAPITAL_DATA_TRUTH
+    - VOLATILITY_REGIME_SHIFT
+    - STRATEGY_EDGE_DOWNGRADE
+    - KILL_SWITCH_TRIGGERED
+    - SMART_EXECUTION_BLOCK
+    - EXECUTION_QUALITY_DEGRADED
+    - DAILY_SUMMARY
+    - CAPITAL_REJECTED
+    - POST_CAPITAL_LOT_SIZE_VALIDATION
+    - TRADE_CONFIRMATION_REJECTED
+    - CHART_PATTERN
+    - CANDLE_PATTERN
+    - BREAKOUT_BREAKDOWN
+    - SUPPORT_RESISTANCE_TOUCH
+    - SL_TARGET_ZONE_UPDATE
+    muted_categories:
+    - SYSTEM_STARTUP
+    - TELEGRAM_TEST
+    - STARTUP_ROUTE_VERIFICATION
+    - DIAGNOSTIC
+    image_categories:
+    - TRADE_EXECUTED
+    - TRADE_EXITED
+    - TRADE_SETUP_FORMING
+    - MARKET_TRADE_WORTHY
+    - CHART_PATTERN
+    - CANDLE_PATTERN
+    - BREAKOUT_BREAKDOWN
+    - SUPPORT_RESISTANCE_TOUCH
+    - SL_TARGET_ZONE_UPDATE
+  telegram_chart_snapshots:
+    enabled: true
+    output_dir: data/snapshots/telegram
+    width: 1280
+    height: 720
+    send_photo_only_when_candles_available: true
+    never_show_local_path_in_message: true
+global_context:
+  enabled: true
+  gift_nifty_path: config/global_context.csv
+  us_market_path: config/global_context.csv
+  crude_oil_path: config/global_context.csv
+  dollar_index_path: config/global_context.csv
+  bond_yield_path: config/global_context.csv
+  india_vix_path: config/global_context.csv
+  weights:
+    gift: 0.28
+    us: 0.18
+    crude: 0.12
+    dxy: 0.12
+    bond: 0.12
+    vix: 0.18
+institutional_activity:
+  enabled: true
+  cash_path: config/fii_dii_cash.csv
+  derivatives_path: config/participant_derivatives.csv
+market_profile:
+  enabled: true
+  bucket_size: 50
+order_flow:
+  enabled: true
+  use_depth_proxy: true
+  use_tick_delta_proxy: true
+buyer_seller_intelligence:
+  enabled: true
+  buyer_min_score: 58
+  seller_min_score: 58
+professional_context:
+  treat_missing_external_data_as_neutral: false
+pre_market:
+  enabled: true
+  once_per_session: true
+  generate_report: true
+  save_report: true
+validation_dashboard:
+  enabled: true
+  output_dir: data/reports/validation_dashboard
+  min_closed_trades_for_edge_review: 20
+  warn_profit_factor_below: 1.2
+  warn_win_rate_below_pct: 45
+  include_alert_summary: true
+  include_strategy_breakdown: true
+  include_regime_breakdown: true
+  include_chart_breakdown: true
+  include_score_buckets: true
+dashboard_server:
+  payload_cache_ttl_seconds: 1.0
+  enabled: true
+  host: 127.0.0.1
+  port: 8051
+  auto_open_browser: true
+  refresh_seconds: 30
+  default_date_range: TODAY
+  show_db_tables: true
+  show_csv_logs: true
+  theme_default: dark
+  allow_local_commands_without_token: true
+  block_commands_from_non_loopback: true
+  command_token_env: OPTIONEDGE_DASHBOARD_COMMAND_TOKEN
+  command_token: ''
+  execution_siren_alerts:
+    enabled: true
+    scope: GLOBAL_EVENT_STREAM
+    selected_symbol_independent: true
+    browser_unlock_required: true
+    siren_for_live_mode: true
+    siren_for_paper_mode: true
+    repeat_until_acknowledged: false
+    default_volume_pct: 85
+    snooze_minutes_default: 5
+    loud_event_codes:
+    - ORDER_EXECUTED
+    - TRADE_ENTERED
+    - TRADE_EXITED
+    - SL_HIT
+    - TARGET_HIT
+    - LIVE_ORDER_REJECTED
+    - BROKER_DESYNC_FATAL
+    - KILL_SWITCH_TRIGGERED
+    - PROTECTION_MISSING
+    - POSITION_MISMATCH
+    silent_event_codes:
+    - NO_TRADE
+    - TRADE_WATCH
+    - TRADE_SETUP_FORMING
+    - WAIT_FOR_MTF_ALIGNMENT
+    - WAIT_FOR_EV_POSITIVE
+    - WAIT_FOR_POP_REPAIR
+    - WAIT_FOR_PRICE_IMPROVEMENT
+  historical_data_dir: data/historical
+  backtest_output_dir: data/reports/backtesting
+  runtime_historical_fetch:
+    enabled: false
+    provider: APPROVED_NON_DASHBOARD_WORKFLOW
+    auto_fetch_missing_1m_candles: false
+    auto_fetch_option_premiums: false
+    cache_fetched_data: true
+    option_strike_window: 2
+    note: Dashboard replay pages do not fetch broker/Kite historical data at runtime.
+      Collect or refresh historical data through the approved runtime/CLI/collector
+      workflow outside dashboard, then run Date Backtest or Replay Pro against local
+      data.
+  live_readiness:
+    daily_profit_benchmark:
+      enabled: true
+      amount: 1000
+      hard_live_gate: false
+    min_profitable_days_pct: 60
+    min_profit_factor: 1.3
+    max_daily_loss: -1500
+    max_drawdown: -3000
+    max_loss_streak: 3
+    require_zero_symbol_failures: true
+    require_zero_margin_failures: true
+    require_zero_critical_alerts: true
+decision_policy:
+  same_logic_across_modes: true
+  mode_specific_decision_override_allowed: false
+  paper_and_live_share_decision_pipeline: true
+restricted_live:
+  enabled: true
+  max_trades_per_day: 1
+  max_lots_per_trade: 1
+  allow_only_defined_risk: true
+  allow_short_naked_options: false
+  require_manual_confirmation: true
+partial_exit:
+  enabled: true
+  scale_out_mode: MULTI_STAGE
+  no_partial_exit_after: '15:20'
+  exit_order_type: MARKET
+  stages:
+  - name: TP1
+    exit_percent: 50
+    trigger_type: RR_MULTIPLE
+    trigger_value: 1.0
+    move_remaining_sl_to: BREAKEVEN
+    trail_remaining: true
+    min_open_percent: 50
+    priority: HIGH
+  - name: TP2
+    exit_percent: 25
+    trigger_type: RR_MULTIPLE
+    trigger_value: 1.8
+    trail_remaining: true
+    min_open_percent: 25
+    priority: NORMAL
+  - name: FINAL_EXIT
+    exit_percent: 25
+    trigger_type: CHART_TARGET_OR_TRAILING_STOP
+    trail_remaining: true
+    min_open_percent: 0
+    priority: NORMAL
+  breakeven:
+    buffer_points: 0
+    include_cost_buffer: true
+  trailing:
+    enabled: true
+    mode: POINTS
+    points: 20
+    percent: 15
+    lock_r_multiple: 0.5
+duplicate_trade_guard:
+  enabled: true
+  audit_path: data/positions/duplicate_trade_guard_events.jsonl
+  block_exact_duplicate_legs: true
+  block_same_strategy_same_instrument: true
+  block_same_direction_same_instrument: true
+  block_opposite_direction_when_position_open: true
+  allow_pyramiding: false
+  allow_add_to_winner: false
+  cooldown_after_entry_seconds: 300
+  cooldown_after_exit_seconds: 300
+  same_signal_cooldown_seconds: 600
+  max_open_trades_per_instrument: 1
+  max_open_trades_total: 2
+position_policy:
+  max_open_trades_per_instrument: 1
+  max_open_trades_per_strategy_per_instrument: 1
+  block_same_direction_exposure: true
+  block_opposite_direction_when_position_open: true
+  allow_pyramiding: false
+pyramiding:
+  enabled: false
+  allow_add_to_winner: false
+  max_additions: 0
+position_management:
+  state_path: data/positions/open_positions.json
+  events_path: data/positions/position_events.jsonl
+live_readiness:
+  evidence:
+    symbol_resolution_failures_zero: false
+    margin_unknown_failures_zero: false
+    broker_desync_zero: false
+    kill_switch_tested: false
+    manual_override_tested: false
+    emergency_squareoff_tested: false
+    partial_exit_tested: false
+    trailing_stop_tested: false
+    paper_pnl_stable: false
+    execution_logs_complete: false
+    telegram_alerts_working: false
+    dashboard_live: false
+    zerodha_token_refresh_process_clear: false
+market_scanner:
+  enabled: true
+  min_report_score: 40
+  multi_timeframe:
+    timeframes:
+    - 5m
+    - 15m
+    - 30m
+    - 1h
+    - 1d
+    timeframe_weights:
+      5m: 1.0
+      15m: 1.3
+      30m: 1.5
+      1h: 1.8
+      1d: 2.0
+    min_trend_strength: 35
+    breakout_retest:
+      lookback: 30
+      retest_tolerance_pct: 0.15
+    volume_spike:
+      lookback: 20
+      spike_multiplier: 1.8
+indicator_plugins:
+  enabled: true
+  enabled_indicators:
+  - RSI
+  - MACD
+  - EMA_ALIGNMENT
+  - VWAP
+  - BOLLINGER_BANDS
+  - SUPERTREND_PROXY
+  rsi:
+    period: 14
+  macd:
+    fast: 12
+    slow: 26
+    signal: 9
+  ema:
+    fast: 20
+    slow: 50
+  bollinger_bands:
+    period: 20
+    multiplier: 2.0
+  supertrend:
+    period: 10
+    multiplier: 3.0
+decision_fusion:
+  enabled: true
+  thresholds:
+    min_confidence: 60
+  confidence:
+    weights:
+      chart: 0.18
+      scanner: 0.14
+      indicator: 0.12
+      option_chain: 0.18
+      greeks: 0.12
+      regime: 0.12
+      risk_reward: 0.14
+advanced_risk:
+  enabled: true
+  position_sizing:
+    max_lots: 1
+  cooldown_seconds: 300
+  max_consecutive_losses: 3
+  capital_allocation:
+    base_allocation_pct: 10
+backtesting:
+  enabled: true
+  report_dir: data/reports/backtesting
+  slippage_pct: 0.05
+  brokerage_per_order: 20
+observability:
+  enabled: true
+  decision_trace_path: data/logs/observability/decision_trace.jsonl
+  signal_audit_path: data/logs/observability/signal_audit.jsonl
+  latency_enabled: true
+  system_health_enabled: true
+telegram_cards:
+  trade_setup_card_enabled: true
+  end_of_day_summary_enabled: true
+  missed_opportunities_enabled: true
+dashboard_candles:
+  enabled: true
+  refresh_seconds: 5
+  max_candles: 300
+  default_timeframe: 5m
+  supported_timeframes:
+  - 1m
+  - 3m
+  - 5m
+  - 15m
+  - 30m
+  - 1h
+  - 1d
+  overlays:
+    show_entry_exit: true
+    show_sl_target: true
+    show_partial_exit: true
+    show_trailing_stop: true
+    show_breakeven_stop: true
+    show_patterns: true
+    show_vwap: true
+    show_ema: true
+    show_support_resistance: true
+    show_order_blocks: true
+    show_fvg: true
+  performance:
+    load_selected_symbol_only: true
+    use_canvas_renderer: true
+    throttle_ms: 750
+    max_overlay_markers: 120
+    max_table_rows: 250
+dashboard_branding:
+  one_liner: AI-powered NIFTY/BANKNIFTY options command center for live market intelligence,
+    risk-controlled decisions, and execution-ready trading operations.
+  show_logo: true
+  theme: light
+dashboard_ux:
+  version: v11.13
+  default_page: COMMAND_CENTER
+  design_mode: SIMPLIFIED_PROFESSIONAL
+  one_page_one_purpose: true
+  default_operator_view: true
+  hide_raw_logs_from_default_view: true
+  lazy_load_heavy_analytics: true
+  max_kpi_cards_per_screen: 8
+  compact_mode_available: true
+  pages:
+  - COMMAND_CENTER
+  - LIVE_CHART_COCKPIT
+  - MARKET_PREDICTION_INTELLIGENCE
+  - OPEN_POSITIONS
+  - ALERTS
+  - DAILY_REVIEW
+  - TRADES_EXECUTIONS
+  - REJECTIONS
+  - INTELLIGENCE_LAB
+  - RISK_SAFETY
+  - BACKTESTING
+  - LOGS_DB
+market_prediction:
+  enabled: true
+  primary_timeframe: 5m
+  advisory_only: true
+  dashboard_page_enabled: true
+  decision_scorecard_integration: true
+  direct_order_execution: false
+  min_entry_grade_for_allow: B
+  block_on_high_no_trade_risk: true
+  wait_on_high_fakeout_risk: true
+  reduce_on_high_premium_decay: true
+  outcome_learning:
+    enabled: true
+    path: data/logs/prediction_outcomes.jsonl
+  modules:
+    next_candle: true
+    mtf_alignment: true
+    breakout_prediction: true
+    fakeout_trap_detection: true
+    reversal_prediction: true
+    continuation_prediction: true
+    range_regime_detection: true
+    volatility_expansion: true
+    premium_decay: true
+    premium_momentum: true
+    entry_quality: true
+    exit_risk: true
+    stoploss_survival: true
+    trade_failure: true
+    no_trade_zone: true
+option_premium_risk:
+  block_same_day_high_decay_debit_spreads: true
+  require_premium_momentum_on_expiry: true
+  expiry_week_days: 2
+trade_intelligence:
+  enabled: true
+  min_watch_score: 75.0
+  min_execute_score: 85.0
+  final_execution_requires_action_allow: true
+  block_watch_trades_from_execution: true
+  block_paper_only_trades_from_execution: true
+  default_when_unclear: NO_TRADE
+  live_mode_min_execute_score: 90.0
+  paper_mode_min_execute_score: 85.0
+  institutional_gates:
+    require_market_tradable: true
+    require_mtf_alignment: true
+    require_strategy_suitability: true
+    require_option_premium_safety: true
+    require_oi_volume_confirmation: true
+    require_entry_timing_valid: true
+    require_risk_approval: true
+    require_rr_approval: true
+auto_context_update:
+  enabled: true
+  run_on_start: true
+  run_before_cycle: false
+  run_on_dashboard_refresh: false
+  min_interval_minutes: 60
+  timeout_seconds: 2
+  lookback_days: 10
+  max_total_seconds: 12
+  output_dir: data/logs
+  config_mirror_dir: config
+  status_path: data/state/external_context_update_status.json
+  fail_silently: true
+  fii_dii_cash_url: https://www.nseindia.com/api/fiidiiTradeReact
+  participant_derivatives_url_template: https://nsearchives.nseindia.com/content/nsccl/fao_participant_oi_{ddmmyyyy}.csv
+  manual_events_url: ''
+  global_yahoo_symbols:
+    US_MARKET: ^GSPC
+    CRUDE_OIL: CL=F
+    DOLLAR_INDEX: DX-Y.NYB
+    BOND_YIELD: ^TNX
+    INDIA_VIX: ^INDIAVIX
+    GIFT_NIFTY: ^NSEI
+trade_confirmation:
+  enabled: true
+  apply_modes:
+  - PAPER
+  - LIVE
+  timeout_seconds: 90
+  poll_interval_seconds: 2
+  default_action_on_timeout: REJECT
+  fail_open_when_telegram_unavailable: false
+  enable_inline_buttons: true
+  allow_text_reply: true
+  require_decision_id_in_text_reply: true
+  state_path: data/state/telegram_confirmation_state.json
+  send_preview_image: false
+real_option_backtest:
+  enabled: true
+  historical_data_dir: data/historical
+  option_premium_dir: data/historical/options
+  use_bid_ask_when_available: true
+  slippage_bps: 8
+  exchange_and_tax_bps: 3.5
+  brokerage_per_order: 20
+historical_data_collector:
+  enabled: true
+  base_dir: data/historical
+  save_spot_candles: true
+  save_option_candles: true
+  save_option_chain_snapshots: true
+  save_decisions: true
+  save_rejected_setups: true
+  save_executions: true
+execution_safety:
+  max_open_positions: 1
+  max_daily_loss: 1500
+  max_consecutive_losses: 2
+  same_symbol_cooldown_seconds: 300
+  auto_squareoff_time: '15:15'
+  require_broker_order_status_ok: true
+exit_intelligence:
+  profit_lock_trigger: 1000
+  partial_profit_trigger: 1500
+  trailing_stop_pct: 0.28
+  spread_stop_loss_pct: 0.4
+  spread_collapse_exit_pct: 0.8
+  squareoff_review_time: '15:05'
+adaptive_learning:
+  min_evidence_count: 20
+  paper_auto_apply: false
+  live_requires_user_approval: true
+production:
+  version: v11.28.24
+  health_checks_enabled: true
+  require_clean_data_for_live: true
+  simple_view_default: false
+data_reliability:
+  enabled: true
+  base_dir: data/historical
+  log_dir: data/logs/data_reliability
+  save_timeframes:
+  - 1m
+  - 3m
+  - 5m
+  - 15m
+  - 30m
+  save_option_premiums: true
+  save_option_chain_snapshots: true
+  save_oi_iv_greeks_snapshots: true
+  missing_candle_detection: true
+  stale_data_detection: true
+  duplicate_tick_detection: true
+  stale_seconds: 75
+  min_live_data_health_score: 75
+  websocket_recovery:
+    enabled: true
+    max_silent_seconds: 60
+    max_reconnect_attempts: 5
+  broker_desync_detection:
+    enabled: true
+    block_live_on_desync: true
+real_option_backtest_v2:
+  enabled: true
+  require_option_premium_for_exact_pnl: true
+  selected_strike_premium_replay: true
+  bid_ask_spread_simulation: true
+  slippage_bps: 8
+  exchange_and_tax_bps: 3.5
+  brokerage_per_order: 20
+  partial_fill_simulation: true
+  default_partial_fill_ratio: 1.0
+  min_option_liquidity_score: 65
+live_execution_hardening:
+  enabled: true
+  block_on_order_pending_timeout: true
+  handle_partial_fill: true
+  handle_order_rejected: true
+  broker_timeout_recovery: true
+  position_reconciliation_required: true
+  auto_squareoff_confirmation: true
+  emergency_kill_switch_enabled: true
+  daily_loss_lock: true
+  api_failure_lock: true
+  max_open_positions: 1
+  auto_squareoff_time: '15:20'
+trade_lifecycle_intelligence:
+  enabled: true
+  pre_entry_check: true
+  entry_confirmation: true
+  post_entry_monitoring: true
+  partial_profit_booking: true
+  trailing_sl: true
+  reversal_warning: true
+  exit_reason_classification: true
+  post_trade_review: true
+small_capital_growth_mode:
+  enabled: true
+  small_capital_threshold: 75000
+  risk_per_trade_pct: 1.0
+  max_trades_per_day: 2
+  no_naked_selling: true
+  no_averaging: true
+  no_revenge_reentry: true
+  block_high_premium_without_momentum: true
+  no_trade_if_one_loss_can_damage_capital: true
+controlled_learning:
+  enabled: true
+  paper_mode_auto_simulation: true
+  live_mode_suggestions_only: true
+  require_user_approval_for_live_parameter_changes: true
+  min_evidence_samples: 30
+simple_trader_view:
+  enabled: true
+  show_market_mood: true
+  show_system_status: true
+  show_reason: true
+  show_action_needed: true
+  show_risk_warning: true
+strategy_quality_ranking:
+  enabled: true
+  rank_daily: true
+  include_best_time_window: true
+  include_worst_time_window: true
+  include_small_capital_suitability: true
+telegram_daily_report:
+  enabled: true
+  send_after_market_close: true
+  market_close_time: '15:30'
+  include_missed_opportunity: true
+  include_tomorrow_focus: true
+scanner_strategy_workbench:
+  enabled: true
+  default_symbols:
+  - NIFTY
+  - BANKNIFTY
+  include_sector_indices: true
+  include_fo_stocks: false
+  include_option_contracts: true
+  small_capital_first: true
+  require_defined_risk_for_small_capital: true
+  min_opportunity_score: 45
+  quick_backtest_before_deploy: true
+  virtual_deployment_default_mode: PAPER
+  telegram_actionable_preview: true
+  dashboard_simple_language: true
+institutional_live_safety:
+  enabled: true
+  strategy_edge:
+    min_trades_for_enable: 10
+    min_win_rate_pct: 52
+    min_profit_factor: 1.15
+    max_drawdown_allowed: -2500
+    small_capital_max_avg_loss: 900
+    min_regime_trades: 3
+  data_quality_gate:
+    min_overall_score: 75
+    max_tick_age_seconds: 8
+    max_candle_gap_minutes: 2
+    max_option_premium_age_seconds: 15
+    max_oi_age_seconds: 180
+    max_spread_pct: 1.2
+    min_websocket_stability_score: 70
+  broker_reconciliation:
+    qty_tolerance: 0
+    pnl_tolerance: 50
+    dashboard_force_sync_enabled: true
+  option_fill_simulator:
+    default_slippage_pct: 0.2
+    spread_shock_multiplier: 1.5
+    min_option_volume: 100
+    max_spread_pct: 1.2
+    brokerage_per_order: 20
+    stt_pct_sell: 0.0625
+    default_stop_loss_pct: 18
+    default_target_pct: 32
+  loss_prevention:
+    max_losses_per_day: 2
+    max_trades_per_day: 2
+    max_daily_loss: -900
+    post_loss_cooldown_minutes: 25
+  telegram_advanced_approval:
+    enabled: true
+    signal_ttl_minutes: 8
+    revalidate_before_execution: true
+    reduced_qty_pct: 50
+    mute_store_path: data/state/muted_setups.json
+    allow_actions:
+    - true
+    - false
+    - PAPER_ONLY
+    - REDUCE_QTY
+    - DETAILS
+    - MUTE_SETUP
+  learning_review:
+    require_human_approval: true
+    min_evidence: 3
+    proposal_store_path: data/state/learning_proposals.json
+  order_lifecycle:
+    fill_tolerance_qty: 0
+    require_sl_target_for_live: true
+    reject_unknown_live_state: true
+  event_risk_calendar:
+    calendar_paths:
+    - data/events/event_calendar.csv
+    - data/events/manual_events.csv
+    lookahead_minutes: 90
+    high_severity_values:
+    - HIGH
+    - CRITICAL
+    - RED
+  dashboard_action_state_path: data/state/dashboard_action_commands.jsonl
+  chart_snapshot_dir: data/reports/chart_snapshots
+  dashboard:
+    show_institutional_safety_page: true
+    advanced_debug_default: false
+    export_current_symbol_report: true
+institutional_proof:
+  enabled: true
+  min_strategy_sample: 75
+  min_setup_sample: 40
+  min_regime_sample: 30
+  edge_lookback_trades: 400
+  min_expectancy_r: 0.08
+  min_win_rate: 0.44
+  max_allowed_drawdown_r: 7.0
+  min_bootstrap_positive_edge_probability: 0.62
+  min_oos_expectancy_r: 0.02
+  min_walk_forward_pass_rate: 0.55
+  live_requires_positive_edge: true
+  paper_allows_unknown_edge: true
+execution_recovery:
+  enabled: true
+  max_retries: 2
+  retry_order_type: MARKET
+  retry_price_slippage_pct: 0.75
+  enable_emergency_squareoff: true
+  fail_closed_on_unconfirmed: true
+  cancel_open_orders_before_retry: true
+  allow_manual_approval_fallback: true
+broker_reconciliation:
+  block_on_unreadable: true
+  block_on_open_orders: true
+  avg_price_tolerance_pct: 1.0
+  pnl_tolerance_abs: 25.0
+  reconcile_paper_positions_against_broker: false
+  ignore_expired_paper_positions_in_broker_gate: true
+  auto_repair_expired_positions: true
+  expired_position_auto_close_modes:
+  - PAPER
+  - SHADOW
+  - RESEARCH
+  - BACKTEST
+  - REPLAY
+  live_expired_missing_broker_auto_close: true
+  auto_resume_after_safe_repair: true
+  block_on_repair_error: true
+data_quality:
+  require_fresh_option_quote_for_execution: true
+  require_bid_ask_for_execution: true
+  max_stale_option_rows_for_execution: 0
+  max_leg_quote_age_seconds: 7
+  max_bid_ask_spread_pct: 4.0
+  max_impact_cost_pct: 3.0
+  min_depth_qty_multiplier: 1.0
+  min_last_traded_qty: 1
+  max_quote_mismatch_pct: 2.0
+  max_adverse_orderbook_imbalance: 0.75
+operational_proof:
+  min_shadow_days: 20
+  max_paper_broker_pnl_delta: 250.0
+  max_broker_desync_events: 0
+  max_stale_quote_blocks: 3
+  max_missed_trades: 5
+data_truth:
+  enabled: true
+  fail_closed: true
+  min_data_truth_score: 85.0
+  max_quote_age_seconds: 7
+  max_websocket_age_seconds: 5
+  require_broker_quote_on_execution: true
+  require_websocket_for_execution: false
+  max_broker_websocket_mismatch_pct: 2.0
+  min_option_chain_rows: 8
+  require_selected_leg_row: true
+  require_instrument_token: true
+  require_lot_size: true
+  require_depth: true
+  min_depth_qty_multiplier: 1.0
+  max_bid_ask_spread_pct: 4.0
+  pause_trading_on_block: false
+  required_timeframes: []
+  min_candles_per_timeframe: 20
+volatility_intelligence:
+  enabled: true
+  fail_closed: true
+  mode: LIVE_GATE
+  min_surface_quality: 45.0
+  min_surface_points: 6
+  min_point_quality: 35.0
+  min_iv_history_samples: 20
+  history_path: data/logs/volatility_intelligence
+  block_on_surface_unavailable: true
+  block_on_surface_anomaly_extreme: true
+  dashboard_group: System, Safety & Reports
+  show_selected_symbol_only: true
+quant_scenario:
+  enabled: true
+  fail_closed: true
+  mode: LIVE_GATE
+  scenario_points: 401
+  sigma_width: 4.0
+  min_dte_hours: 1.0
+  min_probability_of_profit: 0.45
+  min_expected_value: 0.0
+  min_expected_r: 0.03
+  max_tail_risk_score: 72.0
+  max_probability_50pct_loss: 0.55
+  max_probability_max_loss: 0.28
+  min_distribution_quality: 45.0
+  slippage_pct: 0.15
+  impact_depth_multiplier: 1.0
+  same_day_theta_dominance_ratio: 0.75
+  iv_crush_shock_abs: 0.03
+  allow_config_fallback_iv: false
+  default_dte_days: 1.0
+  dashboard_group: System, Safety & Reports
+  show_selected_symbol_only: true
+telegram_alert_intelligence:
+  enabled: true
+  suppress_startup_diagnostics: true
+  market_hours_only: true
+  critical_anytime: true
+  high_value_categories:
+  - TRADE_EXECUTED
+  - TRADE_EXECUTION
+  - TRADE_EXITED
+  - TRADE_SETUP_FORMING
+  - MARKET_TRADE_WORTHY
+  - TRADE_REJECTED_EXPLAINED
+  - TRADE_DECISION_NO_TRADE
+  - OPEN_TRADE_HEALTH_CHANGED
+  - PROTECTION_VERIFICATION_FAILED
+  - BROKER_RECONCILIATION_FAILED
+  - BROKER_DESYNC
+  - DATA_TRUTH_BLOCK
+  - POST_CAPITAL_DATA_TRUTH
+  - VOLATILITY_REGIME_SHIFT
+  - STRATEGY_EDGE_DOWNGRADE
+  - KILL_SWITCH_TRIGGERED
+  - SMART_EXECUTION_BLOCK
+  - EXECUTION_QUALITY_DEGRADED
+  - DAILY_SUMMARY
+  muted_categories:
+  - SYSTEM_STARTUP
+  - TELEGRAM_TEST
+  - STARTUP_ROUTE_VERIFICATION
+  - DIAGNOSTIC
+  image_categories:
+  - TRADE_EXECUTED
+  - TRADE_EXITED
+  - TRADE_SETUP_FORMING
+  - MARKET_TRADE_WORTHY
+  - CHART_PATTERN
+  - CANDLE_PATTERN
+smart_execution:
+  enabled: true
+  fail_closed: true
+  require_depth: true
+  max_quote_age_seconds: 7
+  max_bid_ask_spread_pct: 4.0
+  max_impact_cost_pct: 1.25
+  max_expected_slippage_pct: 1.5
+  min_fill_probability: 62.0
+  min_execution_quality_score: 70.0
+  max_lots_per_slice: 1
+  retry_budget: 2
+  allow_market_only_for_emergency: true
+  dashboard_group: System, Safety & Reports
+  show_selected_symbol_only: true
+broker_truth:
+  enabled: true
+  fail_closed_in_live: true
+  quantity_tolerance: 0
+  avg_price_tolerance_pct: 1.0
+  pnl_tolerance: 25.0
+  block_on_open_orders: true
+  block_on_unreadable: true
+  dashboard_group: System, Safety & Reports
+  selected_symbol_filter: true
+small_capital_intelligence:
+  enabled: true
+  dashboard_group: Performance & Analytics
+  selected_symbol_filter: true
+  min_capital_efficiency_score: 62.0
+  micro_capital_min_score: 78.0
+  allow_b_grade_reduced_size: true
+  max_capital_use_pct: 4.0
+  defined_risk_first: true
+  avoid_tradeless_mode: true
+  profit_promise: false
+  small_capital_threshold: 75000.0
+  micro_capital_threshold: 30000.0
+  allow_c_grade_paper_tracking: true
+  same_day_min_pop: 0.56
+  same_day_min_rr: 1.65
+  same_day_max_premium_capital_pct: 1.75
+  same_day_min_expected_move_to_decay: 1.2
+  same_day_min_capital_efficiency_score: 78.0
+  max_iv_rv_ratio_for_debit: 1.45
+  max_iv_rank_for_debit: 72.0
+  min_ev_when_overpriced: 0.0
+  max_overpricing_score: 70.0
+  max_daily_risk_pct: 2.0
+  max_open_exposure_pct: 8.0
+  max_capital_blocked_pct: 10.0
+  max_trades_per_day_micro: 1
+  max_trades_per_day_small: 2
+  max_consecutive_losses: 2
+  win_streak_throttle_after: 3
+  shadow_log_path: data/logs/small_capital_shadow
+strategy_factory:
+  enabled: true
+  fail_closed: true
+  min_engine_score: 62.0
+  live_requires_dedicated_engine: true
+  paper_requires_dedicated_engine: true
+  dashboard_group: Performance & Market Analysis
+  selected_symbol_filter: true
+  require_strategy_specific_structure: true
+  block_unsupported_regime: true
+  block_missing_far_expiry_for_calendar_diagonal: true
+  block_complex_margin_without_downstream_approval: false
+  use_same_logic_for_paper_and_live: true
+portfolio_risk:
+  enabled: true
+  block_on_broker_unreadable: true
+  max_portfolio_heat_pct: 12.0
+  warning_heat_pct: 8.0
+  max_same_expiry_concentration_pct: 70.0
+  max_negative_theta: 2500.0
+  max_abs_gamma: 5.0
+  max_abs_vega: 5000.0
+  max_correlated_exposure_pct: 18.0
+  max_daily_risk_pct: 2.0
+  max_gap_risk_pct: 3.0
+  max_scenario_loss_pct: 5.0
+  max_new_trade_risk_pct: 4.0
+  short_option_margin_multiplier: 6.0
+  dashboard_group: Risk & Capital
+  show_selected_symbol_only: true
+research_validation:
+  enabled: true
+  dashboard_group: Review, Replay & Research
+  show_selected_symbol_only: true
+  lookback_trades: 800
+  min_setup_sample: 40
+  min_regime_sample: 30
+  walk_forward_folds: 5
+  min_fold_size: 12
+  min_walk_forward_pass_rate: 0.55
+  oos_holdout_pct: 0.3
+  min_oos_sample: 20
+  bootstrap_trials: 1000
+  min_bootstrap_positive_edge_probability: 0.62
+  edge_decay_recent_window: 25
+  edge_decay_tolerance_r: 0.1
+  max_loss_cluster: 3
+  min_live_confidence: 72.0
+  min_paper_confidence: 45.0
+  governance:
+    unknown_edge: SHADOW_ONLY
+    weak_edge: PAPER_ALLOWED
+    positive_validated_edge: RESTRICTED_LIVE
+    strong_validated_edge: LIVE_ALLOWED
+    edge_decay: DISABLED
+    loss_cluster: COOLDOWN
+ai_research:
+  enabled: true
+  authority: SHADOW_ONLY
+  feature_store_path: data/logs/ai_research
+  drift_lookback: 300
+  drift_threshold: 0.35
+  min_confidence: 0.55
+  dashboard_group: Review, Replay & Research
+  show_selected_symbol_only: true
+  no_direct_live_order: true
+  no_autonomous_strategy_promotion: true
+  no_risk_limit_override: true
+  no_broker_execution_override: true
+  no_governance_bypass: true
+  promotion_path:
+  - SHADOW_OBSERVATION
+  - PAPER_VALIDATION
+  - RESTRICTED_LIVE_EVIDENCE
+  - LIVE_GOVERNANCE_APPROVED
+governance:
+  enabled: true
+  system_name: OptionEdge_AI
+  system_version: v11_28
+  config_path: config/app_config.yaml
+  audit_log_path: data/logs/governance_audit
+  order_tag_prefix: OEAI
+  require_strategy_id: true
+  require_algo_id: true
+  require_config_version: true
+  require_model_version: true
+  require_decision_snapshot_hash: true
+  require_market_data_hash: true
+  require_risk_approval_id: true
+  require_order_tag: true
+  paper_and_live_same_audit_identity: true
+  dashboard_group: System, Safety & Reports
+  show_selected_symbol_only: true
+  fail_closed_on_audit_error_live: true
+  compliance_export_path: data/reports/compliance
+  immutable_hash_chain: true
+  manual_override_audit_required: true
+self_governance:
+  enabled: true
+  mode: ADVISORY
+  allow_trade_in_caution: true
+  allow_reduced_size_in_defensive: true
+  block_new_trades_in_paused: true
+  emergency_always_blocks: true
+  dashboard_group: System, Safety & Reports
+  show_selected_symbol_only: true
+  mode_thresholds:
+    caution_below: 78.0
+    defensive_below: 62.0
+  thresholds:
+    min_data_truth_score: 70.0
+    min_execution_quality_score: 55.0
+    min_edge_confidence: 45.0
+    loss_cluster_count: 3
+    max_slippage_risk_pct: 0.9
+    max_portfolio_heat_pct: 12.0
+  capital_throttle:
+    enabled: true
+    caution_size_multiplier: 0.75
+    defensive_size_multiplier: 0.5
+    loss_cluster_size_multiplier: 0.35
+  strategy_downgrade:
+    enabled: true
+    edge_decay_to_paper_only: true
+    loss_cluster_cooldown_minutes: 45
+    defensive_defined_risk_only: true
+  no_trade_protection:
+    prevent_endless_rejection: true
+    allow_b_grade_trades_in_normal: true
+    allow_a_grade_trades_in_caution: true
+    explain_every_block: true
+decision_truth_hard_gate:
+  enabled: true
+  fail_closed_paper: true
+  fail_closed_live: true
+  block_fallback_iv: true
+  block_partial_option_chain: true
+  block_stale_selected_leg_quotes: true
+  block_same_day_debit_spread_high_decay: true
+  block_rr_theta_dominance: true
+  require_selected_leg_depth: true
+  min_selected_leg_bid_qty: 1
+  min_selected_leg_ask_qty: 1
+  min_selected_leg_volume: 1
+  max_selected_leg_bid_ask_spread_pct: 4.0
+  min_cost_adjusted_rr: 1.0
+  require_positive_slippage_adjusted_ev: true
+  max_bid_ask_cost_pct_of_ev: 65.0
+  max_volatility_spike_score: 85.0
+  min_mtf_alignment_score: 62.0
+  max_overextension_score: 78.0
+  dashboard_group: System, Safety & Reports
+  show_selected_symbol_only: true
+exit_protection:
+  enabled: true
+  max_spread_collapse_pct: 55.0
+  exit_on_unreliable_mtm_for_open_position: false
+  dashboard_group: System, Safety & Reports
+  show_selected_symbol_only: true
+dashboard_auth:
+  enabled: false
+  require_auth_for_dashboard: false
+  session_cookie_name: oeai_session
+  session_ttl_minutes: 480
+  cookie_secure: false
+  user_store_path: data/auth/users.json
+  auth_session_store_path: data/auth/auth_sessions.json
+  login_attempt_store_path: data/auth/login_attempts.json
+  session_audit_path: data/logs/dashboard_sessions.jsonl
+  config_audit_path: data/logs/dashboard_config_updates.jsonl
+  config_path: config/app_config.yaml
+  login_lockout_max_failures: 5
+  login_lockout_minutes: 15
+  password_policy:
+    min_length: 8
+    require_upper: true
+    require_lower: true
+    require_number: true
+    require_special: false
+runtime_binding:
+  enabled: false
+  default_mode: PAPER
+  selected_symbols:
+  - NIFTY
+  - BANKNIFTY
+  force_paper_for_trader: true
+  binding_store_path: data/auth/runtime_bindings.json
+  graceful_stop_timeout_seconds: 20
+  browser_heartbeat_timeout_seconds: 90
+  allow_live_start: false
+  start_after_login: false
+credential_vault:
+  enabled: true
+  path: data/auth/credential_vault.json
+  audit_log_path: data/logs/credential_vault_audit.jsonl
+  mask_visible_prefix: 4
+  mask_visible_suffix: 4
+config_governance:
+  enabled: true
+  require_admin_approval: true
+  allow_developer_bypass_when_disabled: false
+  change_request_store_path: data/auth/config_change_requests.json
+  protected_paths:
+  - broker
+  - notifications.telegram
+  - trading
+  - risk
+  - dashboard_auth
+  - runtime_binding
+  - credential_vault
+background_jobs:
+  enabled: true
+  status_path: data/state/background_jobs_status.json
+unified_truth:
+  market_fast_mode: true
+  mirror_enabled: true
+  mirror_write_mode: background
+  mirror_queue_maxsize: 20000
+  mirror_flush_batch_size: 250
+  mirror_flush_interval_seconds: 2
+  audit:
+    enabled: true
+    run_on_start: false
+    run_in_background: true
+    initial_delay_seconds: 60
+    interval_minutes: 240
+    max_runtime_seconds: 120
+    max_findings: 100
+    include_low: false
+    log_each_finding: false
+    report_dir: data/reports/unified_truth_audit
+  transaction_atomicity:
+    enabled: true
+    fail_closed: true
+    persist_mode: buffered
+    flush_every_records: 100
+  idempotency:
+    persist_mode: buffered
+    flush_every_records: 100
+    dedupe_window_seconds: 900

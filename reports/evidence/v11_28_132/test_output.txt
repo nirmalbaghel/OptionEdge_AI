@@ -1,0 +1,15 @@
+python -m compileall -q optionedge_ai
+exit_code=0
+
+python -m pytest -q tests/test_v11_28_101_latency_strategy_selection.py tests/test_v11_28_102_executable_spread_truth.py tests/test_v11_28_103_paper_lifecycle_truth.py tests/test_v11_28_104_restricted_live_dry_run.py tests/test_v11_28_105_controlled_live_gate.py tests/test_v11_28_106_runtime_controlled_live_wiring.py tests/test_v11_28_107_market_playbook_strategy_selection.py tests/test_v11_28_130_decision_pipeline_hot_path.py tests/test_v11_28_130_stage_console_trace.py tests/test_v11_28_130_fail_fast_timeout_semantics.py tests/test_v11_28_130_load_and_backpressure.py tests/test_v11_28_131_market_hour_trace_validation.py tests/test_v11_28_131_dashboard_runtime_uat.py tests/test_v11_28_131_remaining_hot_path_closure.py tests/test_v11_28_132_runtime_log_evidence_review.py
+81 passed in 2.92s
+
+python -m optionedge_ai.main --help
+exit_code=0
+
+python -m optionedge_ai.main --validate-runtime-log /mnt/data/console_2026-06-02(2).log --validate-runtime-report /mnt/data/oe132_runtime_validation_previous_log.md
+overall_status=FAIL (expected, because this was the pre-v130/v131 problematic evidence log)
+
+python -m optionedge_ai.main --config config/app_config.yaml --once
+exit_code=1
+safe dry-run stopped before runtime because sandbox config has no Kite API key/access token. No real order was placed.

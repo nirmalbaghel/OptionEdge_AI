@@ -1,0 +1,5 @@
+from __future__ import annotations
+
+from optionedge_ai.quant.monte_carlo_scenario_engine import MonteCarloScenarioEngine
+
+ProfessionalScenarioEngine = MonteCarloScenarioEngine

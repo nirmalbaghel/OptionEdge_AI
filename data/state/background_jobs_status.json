@@ -1,0 +1,17 @@
+{
+  "Unified Truth Read-Only Audit": {
+    "critical_count": 9,
+    "enabled": true,
+    "job_name": "Unified Truth Read-Only Audit",
+    "last_duration_seconds": 2.222,
+    "last_error": "",
+    "last_result": "findings=100, high=9, medium=91, low=0",
+    "last_run_finished_at": "2026-06-06T00:16:12",
+    "last_run_started_at": "2026-06-06T00:16:10",
+    "next_run_at": "2026-06-06T04:16:23",
+    "report_path": "data\\reports\\unified_truth_audit\\unified_truth_audit_20260606_001612.json",
+    "run_count": 1,
+    "status": "WAITING_NEXT_RUN",
+    "warning_count": 91
+  }
+}

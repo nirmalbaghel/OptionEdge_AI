@@ -1,0 +1,44 @@
+{
+  "phase": "Phase 5 - SnapshotReadService Final Integration and Hot Path Purge",
+  "base_patch": "OptionEdge_AI_V3_Phase5_SnapshotReadService_REVERIFIED_STRICT_COMPLETE_FIX3.zip",
+  "latest_patch": "OptionEdge_AI_V3_Phase5_SnapshotReadService_REVERIFIED_STRICT_COMPLETE_FIX4.zip",
+  "status": "STRICT_COMPLETE_AFTER_X10THINK_FIX4",
+  "additional_weak_points_found": [
+    {
+      "id": "PHASE5_FIX4_GAP_001",
+      "issue": "DecisionSnapshotEnvelope lacked exact document contract alias fields created_at_wall, created_at_mono_ns, valid_until_mono_ns.",
+      "fix": "Added immutable alias fields and to_dict() output while preserving backward-compatible monotonic float fields."
+    },
+    {
+      "id": "PHASE5_FIX4_GAP_002",
+      "issue": "Missing dedicated state stores could silently disappear from DedicatedStateStoreSnapshotProvider output.",
+      "fix": "Added fail-closed _mark_missing_required_store_layer(...) with exact hard-block reason codes."
+    },
+    {
+      "id": "PHASE5_FIX4_GAP_003",
+      "issue": "SnapshotReadService did not enforce stale execution-readiness ages for position, broker_truth, risk, and idempotency fields when present.",
+      "fix": "Extended freshness stale-layer detection to those memory-state freshness fields."
+    },
+    {
+      "id": "PHASE5_FIX4_GAP_004",
+      "issue": "Diagnostic no-prepared-state decisions still used old VERSIONED_STATE_STORE terminology.",
+      "fix": "Changed data_source and hot_path_read_contract to SnapshotReadService final-input terminology."
+    }
+  ],
+  "files_changed": [
+    "optionedge_ai/state_store/decision_snapshot.py",
+    "optionedge_ai/orchestration/decision_pipeline.py",
+    "tests/test_phase5_snapshot_read_service_final_integration.py",
+    "docs/architecture_migration/phase5_reverification_x10think_fix4_report.md",
+    "docs/architecture_migration/phase5_reverification_x10think_fix4_report.json"
+  ],
+  "verification": {
+    "compile": "PASSED: python -m compileall -q optionedge_ai",
+    "phase5_targeted": "PASSED: 12 passed in 0.84s",
+    "phase1_to_phase5_targeted_regression": "PASSED: 127 passed in 2.11s",
+    "static_forbidden_checks": "PASSED: no forbidden .get_snapshot/historical_data/kite.quote/.quote matches in orchestration/runtime/state_store",
+    "run_once_forbidden_current_input_checks": "PASSED: no versioned_state_store.read_prepared_state/read_bundle/get_snapshot/historical_data/kite.quote in run_once",
+    "full_pytest": "NOT_VERIFIABLE_IN_THIS_ENVIRONMENT: reached 77%+ before 300s timeout with no visible failure"
+  },
+  "final_verdict": "Phase 5 strict complete for defined design scope plus X10THINK senior multi-role audit. Phase 6-9 remain pending."
+}

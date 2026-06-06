@@ -1,0 +1,11 @@
+# Standard-library first project. Optional integrations below.
+PyYAML>=6.0.1
+pandas>=2.0.0
+numpy>=1.24.0
+# Optional for Zerodha live mode:
+# kiteconnect>=5.0.0
+# Optional for DB storage later:
+# SQLAlchemy>=2.0.0
+
+# Reliable HTTPS certificate bundle for Telegram/API calls on Windows/Python.
+certifi>=2024.8.30
